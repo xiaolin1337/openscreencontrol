@@ -1,0 +1,91 @@
+<Window x:Class="TeacherApp.Views.ScoreHistoryWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="得分历史" Width="620" Height="480" WindowStartupLocation="CenterOwner" Background="#F8FAFC" FontFamily="Segoe UI, Segoe UI Emoji, Segoe UI Symbol" xmlns:views="clr-namespace:TeacherApp.Views;assembly=TeacherApp">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Style x:Key="{x:Type ListViewItem}" TargetType="{x:Type ListViewItem}">
+        <Setter Property="Foreground" Value="#1E293B" />
+        <Setter Property="Padding" Value="6,4" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type ListViewItem}">
+              <Border Name="bd" Background="#00FFFFFF" Padding="{TemplateBinding Control.Padding}" TextElement.Foreground="{TemplateBinding Control.Foreground}">
+                <GridViewRowPresenter Content="{TemplateBinding ContentControl.Content}" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" Columns="{Binding Path=View.Columns, RelativeSource={RelativeSource AncestorType=ListView}}" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="bd" Property="Border.Background" Value="#EFF6FF" />
+                </Trigger>
+                <Trigger Property="ListBoxItem.IsSelected" Value="True">
+                  <Setter TargetName="bd" Property="Border.Background" Value="#DBEAFE" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <TextBlock Name="TitleText" Grid.Row="0" FontSize="16" FontWeight="Bold" Foreground="#1E293B" Margin="0,0,0,8" />
+    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+      <TextBlock Text="📈 得分变动记录" FontSize="14" FontWeight="SemiBold" Foreground="#2563EB" VerticalAlignment="Center" />
+      <TextBlock Name="CurrentScoreText" FontSize="13" Foreground="#64748B" Margin="12,0,0,0" VerticalAlignment="Center" />
+    </StackPanel>
+    <ListView Name="ScoreList" Grid.Row="2" BorderBrush="#E2E8F0" BorderThickness="1" Background="#FFFFFF" Foreground="#1E293B">
+      <FrameworkElement.Resources>
+        <ResourceDictionary>
+          <Style x:Key="{x:Type ScrollViewer}" TargetType="{x:Type ScrollViewer}">
+            <Setter Property="Background" Value="#FFFFFF" />
+          </Style>
+        </ResourceDictionary>
+      </FrameworkElement.Resources>
+      <ListView.View>
+        <GridView>
+          <GridViewColumn Header="时间" Width="90">
+            <GridViewColumn.CellTemplate>
+              <DataTemplate>
+                <TextBlock Foreground="#475569" FontSize="12" Text="{Binding Time, StringFormat={}{0:HH:mm:ss}}" />
+              </DataTemplate>
+            </GridViewColumn.CellTemplate>
+          </GridViewColumn>
+          <GridViewColumn Header="变动" Width="80">
+            <GridViewColumn.CellTemplate>
+              <DataTemplate>
+                <TextBlock Name="DeltaText" FontWeight="SemiBold" FontSize="12" Foreground="#1E293B" Text="{Binding DeltaDisplay}" />
+                <DataTemplate.Triggers>
+                  <DataTrigger Value="True" Binding="{Binding IsPositive}">
+                    <Setter TargetName="DeltaText" Property="TextBlock.Foreground" Value="#16A34A" />
+                  </DataTrigger>
+                  <DataTrigger Value="False" Binding="{Binding IsPositive}">
+                    <Setter TargetName="DeltaText" Property="TextBlock.Foreground" Value="#DC2626" />
+                  </DataTrigger>
+                </DataTemplate.Triggers>
+              </DataTemplate>
+            </GridViewColumn.CellTemplate>
+          </GridViewColumn>
+          <GridViewColumn Header="积分" Width="70">
+            <GridViewColumn.CellTemplate>
+              <DataTemplate>
+                <TextBlock Foreground="#1E293B" FontSize="12" Text="{Binding ScoreAfter, StringFormat={}{0} 分}" />
+              </DataTemplate>
+            </GridViewColumn.CellTemplate>
+          </GridViewColumn>
+          <GridViewColumn Header="原因" Width="300">
+            <GridViewColumn.CellTemplate>
+              <DataTemplate>
+                <TextBlock Foreground="#374151" FontSize="12" TextTrimming="CharacterEllipsis" Text="{Binding Reason}" />
+              </DataTemplate>
+            </GridViewColumn.CellTemplate>
+          </GridViewColumn>
+        </GridView>
+      </ListView.View>
+    </ListView>
+    <TextBlock Name="FooterText" Grid.Row="3" FontSize="11" Foreground="#94A3B8" Margin="0,8,0,0" HorizontalAlignment="Right" />
+  </Grid>
+</Window>

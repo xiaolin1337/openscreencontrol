@@ -1,0 +1,26 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <SolidColorBrush x:Key="AccentLightBrush" Color="#A78BFA" />
+  <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F5F3FF" />
+  <SolidColorBrush x:Key="AccentBlueBrush" Color="#8B5CF6" />
+  <SolidColorBrush x:Key="BorderDarkBrush" Color="#4C1D95" />
+  <SolidColorBrush x:Key="BorderLightBrush" Color="#5B21B6" />
+  <SolidColorBrush x:Key="BgSecondaryBrush" Color="#2E1B4E" />
+  <SolidColorBrush x:Key="AccentDarkBrush" Color="#7C3AED" />
+  <SolidColorBrush x:Key="BgCardHoverBrush" Color="#4C3A7A" />
+  <SolidColorBrush x:Key="GreenBrush" Color="#10B981" />
+  <SolidColorBrush x:Key="BgCardBrush" Color="#3B2865" />
+  <SolidColorBrush x:Key="TextMutedBrush" Color="#A78BFA" />
+  <SolidColorBrush x:Key="TextSecondaryBrush" Color="#C4B5FD" />
+  <SolidColorBrush x:Key="PurpleBrush" Color="#8B5CF6" />
+  <SolidColorBrush x:Key="OrangeBrush" Color="#F59E0B" />
+  <SolidColorBrush x:Key="BgPrimaryBrush" Color="#170F2E" />
+  <SolidColorBrush x:Key="RedBrush" Color="#EF4444" />
+  <SolidColorBrush x:Key="BgSidebarBrush" Color="#1E123D" />
+  <SolidColorBrush x:Key="PrimaryBrush" Color="#8B5CF6" />
+  <SolidColorBrush x:Key="PrimaryDarkBrush" Color="#7C3AED" />
+  <SolidColorBrush x:Key="AccentBrush" Color="#F59E0B" />
+  <SolidColorBrush x:Key="DangerBrush" Color="#EF4444" />
+  <SolidColorBrush x:Key="SuccessBrush" Color="#10B981" />
+  <SolidColorBrush x:Key="BackgroundBrush" Color="#170F2E" />
+  <SolidColorBrush x:Key="CardBrush" Color="#3B2865" />
+</ResourceDictionary>

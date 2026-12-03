@@ -1,0 +1,112 @@
+<Window x:Class="TeacherApp.Views.AdjustRollCallOrderWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="调整点名号" WindowStyle="ToolWindow" ResizeMode="NoResize" WindowStartupLocation="CenterOwner" Background="#F8FAFC" Width="500" Height="550" xmlns:views="clr-namespace:TeacherApp.Views;assembly=TeacherApp">
+  <Grid Margin="16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <StackPanel Grid.Row="0" Margin="0,0,0,12">
+      <TextBlock Text="✍️ 调整学生点名号" FontSize="16" FontWeight="Bold" Foreground="#1E293B" />
+      <TextBlock Text="班主任可以直接在下方输入修改每位学生的专属考勤点名号数（手机号）。" FontSize="11" Foreground="#64748B" Margin="0,4,0,0" TextWrapping="Wrap" />
+    </StackPanel>
+    <Border Grid.Row="1" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Background="#FFFFFFFF" Margin="0,0,0,16">
+      <DataGrid Name="OrdersDataGrid" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#F1F5F9" RowBackground="#FFFFFFFF" AlternatingRowBackground="#F8FAFC" BorderThickness="0" Background="#00FFFFFF" SelectionMode="Single" RowHeight="36">
+        <FrameworkElement.Resources>
+          <ResourceDictionary>
+            <Style x:Key="{x:Type DataGridColumnHeader}" TargetType="{x:Type DataGridColumnHeader}">
+              <Setter Property="Background" Value="#F1F5F9" />
+              <Setter Property="Foreground" Value="#475569" />
+              <Setter Property="FontWeight" Value="SemiBold" />
+              <Setter Property="Padding" Value="10,6" />
+              <Setter Property="BorderThickness" Value="0,0,0,1" />
+              <Setter Property="BorderBrush" Value="#E2E8F0" />
+            </Style>
+          </ResourceDictionary>
+        </FrameworkElement.Resources>
+        <DataGrid.Columns>
+          <DataGridTextColumn Header="学号" Width="150" IsReadOnly="True" Binding="{Binding StudentNumber}" />
+          <DataGridTextColumn Header="姓名" Width="150" IsReadOnly="True" Binding="{Binding StudentName}" />
+          <DataGridTemplateColumn Header="点名号数 (可输入修改)" Width="*">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate>
+                <TextBlock VerticalAlignment="Center" Margin="10,0,0,0" Text="{Binding Order}" />
+              </DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+            <DataGridTemplateColumn.CellEditingTemplate>
+              <DataTemplate>
+                <TextBox VerticalAlignment="Center" Margin="5,0" Padding="5,2" Text="{Binding Order, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="TextBox_PreviewTextInput" GotFocus="TextBox_GotFocus" />
+              </DataTemplate>
+            </DataGridTemplateColumn.CellEditingTemplate>
+          </DataGridTemplateColumn>
+        </DataGrid.Columns>
+      </DataGrid>
+    </Border>
+    <Grid Row="2">
+      <Button Content="🔄 自动按当前顺序重排" HorizontalAlignment="Left" VerticalAlignment="Center" Padding="10,6" FontSize="11" Foreground="#0284C7" Cursor="Hand" Click="AutoReorder_Click">
+        <FrameworkElement.Resources>
+          <ResourceDictionary>
+            <Style x:Key="{x:Type Border}" TargetType="{x:Type Border}">
+              <Setter Property="Border.CornerRadius" Value="4" />
+            </Style>
+          </ResourceDictionary>
+        </FrameworkElement.Resources>
+        <FrameworkElement.Style>
+          <Style TargetType="{x:Type Button}">
+            <Setter Property="Background" Value="#E0F2FE" />
+            <Setter Property="BorderBrush" Value="#BAE6FD" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Style.Triggers>
+              <Trigger Property="UIElement.IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#F0F9FF" />
+              </Trigger>
+            </Style.Triggers>
+          </Style>
+        </FrameworkElement.Style>
+      </Button>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+        <Button Content="取消" Margin="0,0,8,0" Padding="16,6" FontSize="12" Foreground="#475569" Cursor="Hand" Click="Cancel_Click">
+          <FrameworkElement.Resources>
+            <ResourceDictionary>
+              <Style x:Key="{x:Type Border}" TargetType="{x:Type Border}">
+                <Setter Property="Border.CornerRadius" Value="4" />
+              </Style>
+            </ResourceDictionary>
+          </FrameworkElement.Resources>
+          <FrameworkElement.Style>
+            <Style TargetType="{x:Type Button}">
+              <Setter Property="Background" Value="#F1F5F9" />
+              <Setter Property="BorderBrush" Value="#CBD5E1" />
+              <Setter Property="BorderThickness" Value="1" />
+              <Style.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter Property="Background" Value="#E2E8F0" />
+                </Trigger>
+              </Style.Triggers>
+            </Style>
+          </FrameworkElement.Style>
+        </Button>
+        <Button Content="保存修改" Padding="16,6" FontSize="12" Foreground="#FFFFFFFF" FontWeight="SemiBold" Cursor="Hand" Click="Save_Click">
+          <FrameworkElement.Resources>
+            <ResourceDictionary>
+              <Style x:Key="{x:Type Border}" TargetType="{x:Type Border}">
+                <Setter Property="Border.CornerRadius" Value="4" />
+              </Style>
+            </ResourceDictionary>
+          </FrameworkElement.Resources>
+          <FrameworkElement.Style>
+            <Style TargetType="{x:Type Button}">
+              <Setter Property="Background" Value="#2563EB" />
+              <Setter Property="BorderBrush" Value="#1D4ED8" />
+              <Setter Property="BorderThickness" Value="1" />
+              <Style.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter Property="Background" Value="#3B82F6" />
+                </Trigger>
+              </Style.Triggers>
+            </Style>
+          </FrameworkElement.Style>
+        </Button>
+      </StackPanel>
+    </Grid>
+  </Grid>
+</Window>

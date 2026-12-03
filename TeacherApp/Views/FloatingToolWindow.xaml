@@ -1,0 +1,484 @@
+<Window x:Class="TeacherApp.Views.FloatingToolWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:emoji="clr-namespace:Emoji.Wpf;assembly=Emoji.Wpf" Title="快捷操作" Width="60" SizeToContent="Height" WindowStyle="None" AllowsTransparency="True" Background="#00FFFFFF" Topmost="True" ShowInTaskbar="False" ResizeMode="NoResize" FontFamily="Segoe UI, Segoe UI Emoji, Segoe UI Symbol" Left="0" Top="300" xmlns:views="clr-namespace:TeacherApp.Views;assembly=TeacherApp">
+  <Grid>
+    <Border Name="MainBorder" CornerRadius="10" Margin="4" BorderBrush="#33FFFFFF" BorderThickness="1">
+      <Border.Background>
+        <SolidColorBrush Color="#1A2234" Opacity="0.92" />
+      </Border.Background>
+      <UIElement.Effect>
+        <DropShadowEffect BlurRadius="10" ShadowDepth="2" Opacity="0.5" Color="Black" />
+      </UIElement.Effect>
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="#334155" CornerRadius="10,10,0,0" Height="24" Cursor="SizeAll" MouseLeftButtonDown="DragHandle_MouseLeftButtonDown">
+          <Grid>
+            <TextBlock Text="⋮⋮" FontSize="10" Foreground="#94A3B8" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            <Button Name="CollapseToggleBtn" HorizontalAlignment="Right" VerticalAlignment="Center" Cursor="Hand" Margin="0,0,4,0" ToolTip="收起/展开" Click="CollapseToggle_Click">
+              <Control.Template>
+                <ControlTemplate TargetType="{x:Type Button}">
+                  <TextBlock Name="arrow" Text="▲" FontSize="9" Foreground="#94A3B8" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                  <ControlTemplate.Triggers>
+                    <Trigger Property="UIElement.IsMouseOver" Value="True">
+                      <Setter TargetName="arrow" Property="TextBlock.Foreground" Value="#FFFFFFFF" />
+                    </Trigger>
+                  </ControlTemplate.Triggers>
+                </ControlTemplate>
+              </Control.Template>
+            </Button>
+          </Grid>
+        </Border>
+        <StackPanel Name="ButtonPanel" Grid.Row="1" Margin="4,6">
+          <Button FontSize="18" Width="40" Height="40" Cursor="Hand" Margin="0,2" Click="QuickBroadcast_Click">
+            <FrameworkElement.ToolTip>
+              <TextBlock>
+                <FrameworkElement.Style>
+                  <Style TargetType="{x:Type TextBlock}">
+                    <Setter Property="Text" Value="屏幕广播" />
+                    <Style.Triggers>
+                      <DataTrigger Value="True" Binding="{Binding IsBroadcasting}">
+                        <Setter Property="Text" Value="停止广播" />
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </FrameworkElement.Style>
+              </TextBlock>
+            </FrameworkElement.ToolTip>
+            <Control.Template>
+              <ControlTemplate TargetType="{x:Type Button}">
+                <Border Name="bg" Background="#253350" CornerRadius="8" Width="40" Height="40">
+                  <emoji:TextBlock Name="icon" Text="📡" FontSize="18" Foreground="#FFFFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <ControlTemplate.Triggers>
+                  <Trigger Property="UIElement.IsMouseOver" Value="True">
+                    <Setter TargetName="bg" Property="Border.Background" Value="#3B82F6" />
+                  </Trigger>
+                  <DataTrigger Value="True" Binding="{Binding IsBroadcasting}">
+                    <Setter TargetName="bg" Property="Border.Background" Value="#DC2626" />
+                    <Setter TargetName="icon" Property="emoji:TextBlock.Text" Value="⏹" />
+                  </DataTrigger>
+                </ControlTemplate.Triggers>
+              </ControlTemplate>
+            </Control.Template>
+          </Button>
+          <TextBlock Foreground="#94A3B8" FontSize="9" TextTrimming="CharacterEllipsis" TextAlignment="Center" Margin="2,2" MaxWidth="44" Text="{Binding CurrentBroadcastWindowTitle}" ToolTip="{Binding CurrentBroadcastWindowTitle}">
+            <FrameworkElement.Style>
+              <Style TargetType="{x:Type TextBlock}">
+                <Setter Property="Visibility" Value="Collapsed" />
+                <Style.Triggers>
+                  <DataTrigger Value="True" Binding="{Binding IsBroadcasting}">
+                    <Setter Property="Visibility" Value="Visible" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </FrameworkElement.Style>
+          </TextBlock>
+          <Button FontSize="18" Width="40" Height="40" Cursor="Hand" Margin="0,2" IsEnabled="{Binding IsBroadcasting}" Click="QuickWindowMode_Click">
+            <FrameworkElement.ToolTip>
+              <TextBlock>
+                <FrameworkElement.Style>
+                  <Style TargetType="{x:Type TextBlock}">
+                    <Setter Property="Text" Value="窗口模式" />
+                    <Style.Triggers>
+                      <DataTrigger Value="True" Binding="{Binding IsBroadcastWindowMode}">
+                        <Setter Property="Text" Value="全屏模式" />
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </FrameworkElement.Style>
+              </TextBlock>
+            </FrameworkElement.ToolTip>
+            <Control.Template>
+              <ControlTemplate TargetType="{x:Type Button}">
+                <Border Name="bg" Background="#253350" CornerRadius="8" Width="40" Height="40" Opacity="{TemplateBinding UIElement.Opacity}">
+                  <emoji:TextBlock Name="icon" Text="🔲" FontSize="18" Foreground="#FFFFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <ControlTemplate.Triggers>
+                  <Trigger Property="UIElement.IsMouseOver" Value="True">
+                    <Setter TargetName="bg" Property="Border.Background" Value="#059669" />
+                  </Trigger>
+                  <Trigger Property="UIElement.IsEnabled" Value="False">
+                    <Setter TargetName="bg" Property="UIElement.Opacity" Value="0.4" />
+                  </Trigger>
+                  <DataTrigger Value="True" Binding="{Binding IsBroadcastWindowMode}">
+                    <Setter TargetName="bg" Property="Border.Background" Value="#059669" />
+                    <Setter TargetName="icon" Property="emoji:TextBlock.Text" Value="⛶" />
+                  </DataTrigger>
+                </ControlTemplate.Triggers>
+              </ControlTemplate>
+            </Control.Template>
+          </Button>
+          <Button Name="BtnFloatFixedSize" FontSize="10" Width="40" Height="28" Cursor="Hand" Margin="0,2" ToolTip="限制在屏幕内 (防移出屏幕)" IsEnabled="{Binding IsBroadcasting}" Click="QuickToggleFixedSize_Click">
+            <FrameworkElement.Style>
+              <Style TargetType="{x:Type Button}">
+                <Setter Property="Visibility" Value="Collapsed" />
+                <Style.Triggers>
+                  <DataTrigger Value="True" Binding="{Binding IsBroadcastWindowMode}">
+                    <Setter Property="Visibility" Value="Visible" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </FrameworkElement.Style>
+            <Control.Template>
+              <ControlTemplate TargetType="{x:Type Button}">
+                <Border Name="bg" Background="#059669" CornerRadius="6" Width="40" Height="28">
+                  <TextBlock Name="icon" Text="📌" FontSize="14" Foreground="#FFFFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <ControlTemplate.Triggers>
+                  <Trigger Property="UIElement.IsMouseOver" Value="True">
+                    <Setter TargetName="bg" Property="UIElement.Opacity" Value="0.85" />
+                  </Trigger>
+                  <Trigger Property="UIElement.IsEnabled" Value="False">
+                    <Setter TargetName="bg" Property="UIElement.Opacity" Value="0.4" />
+                  </Trigger>
+                </ControlTemplate.Triggers>
+              </ControlTemplate>
+            </Control.Template>
+          </Button>
+          <Button Name="BtnFloatMouseFocusLock" FontSize="10" Width="40" Height="28" Cursor="Hand" Margin="0,2" ToolTip="锁定/解锁广播视野中心 (快捷键 Alt+Q)" Command="{Binding ToggleMouseFocusLockCommand}">
+            <FrameworkElement.Style>
+              <Style TargetType="{x:Type Button}">
+                <Setter Property="Visibility" Value="Collapsed" />
+                <Style.Triggers>
+                  <DataTrigger Value="True" Binding="{Binding IsMouseFocusBroadcast}">
+                    <Setter Property="Visibility" Value="Visible" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </FrameworkElement.Style>
+            <Control.Template>
+              <ControlTemplate TargetType="{x:Type Button}">
+                <Border Name="bg" Background="#253350" CornerRadius="6" Width="40" Height="28">
+                  <emoji:TextBlock Name="icon" Text="🎯" FontSize="13" Foreground="#38BDF8" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <ControlTemplate.Triggers>
+                  <Trigger Property="UIElement.IsMouseOver" Value="True">
+                    <Setter TargetName="bg" Property="Border.Background" Value="#38BDF8" />
+                  </Trigger>
+                  <DataTrigger Value="True" Binding="{Binding IsMouseFocusLocked}">
+                    <Setter TargetName="bg" Property="Border.Background" Value="#F59E0B" />
+                    <Setter TargetName="icon" Property="emoji:TextBlock.Text" Value="🔒" />
+                    <Setter TargetName="icon" Property="TextBlock.Foreground" Value="#0F172A" />
+                  </DataTrigger>
+                </ControlTemplate.Triggers>
+              </ControlTemplate>
+            </Control.Template>
+          </Button>
+          <Button Name="BtnFloatPermissions" FontSize="10" Width="40" Height="28" Cursor="Hand" Margin="0,2" ToolTip="广播设置" IsEnabled="{Binding IsBroadcasting}" Click="QuickBroadcastPermissions_Click">
+            <FrameworkElement.Style>
+              <Style TargetType="{x:Type Button}">
+                <Setter Property="Visibility" Value="Collapsed" />
+                <Style.Triggers>
+                  <DataTrigger Value="True" Binding="{Binding IsBroadcasting}">
+                    <Setter Property="Visibility" Value="Visible" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </FrameworkElement.Style>
+            <Control.Template>
+              <ControlTemplate TargetType="{x:Type Button}">
+                <Border Name="bg" Background="#253350" CornerRadius="6" Width="40" Height="28">
+                  <TextBlock Text="⚙" FontSize="14" Foreground="#94A3B8" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <ControlTemplate.Triggers>
+                  <Trigger Property="UIElement.IsMouseOver" Value="True">
+                    <Setter TargetName="bg" Property="Border.Background" Value="#3B82F6" />
+                  </Trigger>
+                  <Trigger Property="UIElement.IsEnabled" Value="False">
+                    <Setter TargetName="bg" Property="UIElement.Opacity" Value="0.4" />
+                  </Trigger>
+                </ControlTemplate.Triggers>
+              </ControlTemplate>
+            </Control.Template>
+          </Button>
+          <Button FontSize="10" Width="40" Height="28" Cursor="Hand" Margin="0,2" ToolTip="切换广播窗口" IsEnabled="{Binding IsBroadcasting}" Click="QuickSwitchWindow_Click">
+            <FrameworkElement.Style>
+              <Style TargetType="{x:Type Button}">
+                <Setter Property="Visibility" Value="Collapsed" />
+                <Style.Triggers>
+                  <DataTrigger Value="True" Binding="{Binding IsWindowCaptureBroadcast}">
+                    <Setter Property="Visibility" Value="Visible" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </FrameworkElement.Style>
+            <Control.Template>
+              <ControlTemplate TargetType="{x:Type Button}">
+                <Border Name="bg" Background="#253350" CornerRadius="6" Width="40" Height="28">
+                  <TextBlock Name="icon" Text="🔀" FontSize="14" Foreground="#FFFFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <ControlTemplate.Triggers>
+                  <Trigger Property="UIElement.IsMouseOver" Value="True">
+                    <Setter TargetName="bg" Property="Border.Background" Value="#059669" />
+                  </Trigger>
+                  <Trigger Property="UIElement.IsEnabled" Value="False">
+                    <Setter TargetName="bg" Property="UIElement.Opacity" Value="0.4" />
+                  </Trigger>
+                </ControlTemplate.Triggers>
+              </ControlTemplate>
+            </Control.Template>
+          </Button>
+          <Button FontSize="13" Width="40" Height="40" Cursor="Hand" Margin="0,2" ToolTip="目标窗口不可见，广播已暂停。点击自动还原目标窗口并恢复广播。" Click="QuickResumeWindowBroadcast_Click">
+            <FrameworkElement.Style>
+              <Style TargetType="{x:Type Button}">
+                <Setter Property="Visibility" Value="Collapsed" />
+                <Style.Triggers>
+                  <DataTrigger Value="True" Binding="{Binding IsBroadcastWindowPaused}">
+                    <Setter Property="Visibility" Value="Visible" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </FrameworkElement.Style>
+            <Control.Template>
+              <ControlTemplate TargetType="{x:Type Button}">
+                <Border Name="bg" Background="#D97706" CornerRadius="8" Width="40" Height="40">
+                  <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Text="▶" FontSize="14" Foreground="#FFFFFFFF" HorizontalAlignment="Center" />
+                    <TextBlock Text="恢复" FontSize="9" Foreground="#FFFFFFFF" HorizontalAlignment="Center" />
+                  </StackPanel>
+                </Border>
+                <ControlTemplate.Triggers>
+                  <Trigger Property="UIElement.IsMouseOver" Value="True">
+                    <Setter TargetName="bg" Property="Border.Background" Value="#F59E0B" />
+                  </Trigger>
+                </ControlTemplate.Triggers>
+              </ControlTemplate>
+            </Control.Template>
+          </Button>
+          <Button FontSize="18" Width="40" Height="40" Cursor="Hand" Margin="0,2" ToolTip="屏幕画笔（Ctrl + Alt + A）" Click="QuickScreenPen_Click">
+            <Control.Template>
+              <ControlTemplate TargetType="{x:Type Button}">
+                <Border Name="bg" Background="#253350" CornerRadius="8" Width="40" Height="40">
+                  <TextBlock Text="✏" FontSize="20" Foreground="#FFFFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <ControlTemplate.Triggers>
+                  <Trigger Property="UIElement.IsMouseOver" Value="True">
+                    <Setter TargetName="bg" Property="Border.Background" Value="#F59E0B" />
+                  </Trigger>
+                </ControlTemplate.Triggers>
+              </ControlTemplate>
+            </Control.Template>
+          </Button>
+          <Button FontSize="14" Width="40" Height="40" Cursor="Hand" Margin="0,2" Command="{Binding ToggleScreenRecordingCommand}">
+            <FrameworkElement.ToolTip>
+              <TextBlock>
+                <FrameworkElement.Style>
+                  <Style TargetType="{x:Type TextBlock}">
+                    <Setter Property="Text" Value="开始本地录屏" />
+                    <Style.Triggers>
+                      <DataTrigger Value="True" Binding="{Binding IsRecordingScreen}">
+                        <Setter Property="Text" Value="{Binding RecordingDurationText, StringFormat=正在录屏 {0} (点击停止)}" />
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </FrameworkElement.Style>
+              </TextBlock>
+            </FrameworkElement.ToolTip>
+            <Control.Template>
+              <ControlTemplate TargetType="{x:Type Button}">
+                <Border Name="bg" Background="#253350" CornerRadius="8" Width="40" Height="40">
+                  <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Name="icon" Text="⏺" FontSize="16" Foreground="#EF4444" HorizontalAlignment="Center" />
+                    <TextBlock Name="dur" FontSize="9" Foreground="#94A3B8" HorizontalAlignment="Center" Margin="0,-1,0,0" Text="{Binding FloatingRecordingButtonText}" />
+                  </StackPanel>
+                </Border>
+                <ControlTemplate.Triggers>
+                  <Trigger Property="UIElement.IsMouseOver" Value="True">
+                    <Setter TargetName="bg" Property="Border.Background" Value="#3B82F6" />
+                    <Setter TargetName="dur" Property="TextBlock.Foreground" Value="#FFFFFFFF" />
+                  </Trigger>
+                  <DataTrigger Value="True" Binding="{Binding IsRecordingScreen}">
+                    <Setter TargetName="bg" Property="Border.Background" Value="#DC2626" />
+                    <Setter TargetName="icon" Property="TextBlock.Text" Value="⏹" />
+                    <Setter TargetName="icon" Property="TextBlock.Foreground" Value="#FFFFFFFF" />
+                    <Setter TargetName="dur" Property="TextBlock.Foreground" Value="#FFFFFFFF" />
+                  </DataTrigger>
+                </ControlTemplate.Triggers>
+              </ControlTemplate>
+            </Control.Template>
+          </Button>
+          <Button Content="🔙" ToolTip="恢复主窗口" FontSize="18" Width="40" Height="40" Cursor="Hand" Margin="0,2" Click="QuickRestore_Click">
+            <Control.Template>
+              <ControlTemplate TargetType="{x:Type Button}">
+                <Border Name="bg" Background="#253350" CornerRadius="8" Width="40" Height="40">
+                  <TextBlock Text="⮌" FontSize="20" Foreground="#FFFFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <ControlTemplate.Triggers>
+                  <Trigger Property="UIElement.IsMouseOver" Value="True">
+                    <Setter TargetName="bg" Property="Border.Background" Value="#F59E0B" />
+                  </Trigger>
+                </ControlTemplate.Triggers>
+              </ControlTemplate>
+            </Control.Template>
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+    <Border Name="LeftDockTab" Width="12" Height="48" HorizontalAlignment="Left" VerticalAlignment="Center" Background="#1E293B" BorderBrush="#3B82F6" BorderThickness="1.5,1.5,0,1.5" CornerRadius="8,0,0,8" Cursor="Hand" Visibility="Collapsed" ToolTip="点击或滑动展开悬浮工具栏" MouseLeftButtonDown="DockTab_MouseLeftButtonDown">
+      <UIElement.Effect>
+        <DropShadowEffect BlurRadius="6" ShadowDepth="1" Opacity="0.7" Color="#3B82F6" />
+      </UIElement.Effect>
+      <Grid>
+        <Border Width="3" Height="16" Background="#38BDF8" CornerRadius="1.5" HorizontalAlignment="Center" VerticalAlignment="Center" />
+      </Grid>
+    </Border>
+    <Border Name="RightDockTab" Width="12" Height="48" HorizontalAlignment="Right" VerticalAlignment="Center" Background="#1E293B" BorderBrush="#3B82F6" BorderThickness="0,1.5,1.5,1.5" CornerRadius="0,8,8,0" Cursor="Hand" Visibility="Collapsed" ToolTip="点击或滑动展开悬浮工具栏" MouseLeftButtonDown="DockTab_MouseLeftButtonDown">
+      <UIElement.Effect>
+        <DropShadowEffect BlurRadius="6" ShadowDepth="1" Opacity="0.7" Color="#3B82F6" />
+      </UIElement.Effect>
+      <Grid>
+        <Border Width="3" Height="16" Background="#38BDF8" CornerRadius="1.5" HorizontalAlignment="Center" VerticalAlignment="Center" />
+      </Grid>
+    </Border>
+    <Popup Name="PermissionsPopup" Placement="Right" StaysOpen="False" AllowsTransparency="True" PlacementTarget="{Binding ElementName=BtnFloatPermissions}">
+      <Border Background="#1E293B" BorderBrush="#3B82F6" BorderThickness="1" CornerRadius="8" Padding="14,12" Margin="4" Width="230">
+        <UIElement.Effect>
+          <DropShadowEffect BlurRadius="12" ShadowDepth="2" Opacity="0.6" Color="Black" />
+        </UIElement.Effect>
+        <StackPanel>
+          <TextBlock Text="画面显示" Foreground="#94A3B8" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,6" />
+          <CheckBox Name="ChkMouseFocus" Content="🎯 鼠标焦点跟随模式" Foreground="#FFFFFFFF" FontSize="12" Margin="0,3" Cursor="Hand" Click="ChkMouseFocus_Click">
+            <FrameworkElement.Style>
+              <Style TargetType="{x:Type CheckBox}">
+                <Setter Property="IsEnabled" Value="True" />
+                <Setter Property="FrameworkElement.ToolTip" Value="学生端局部放大并跟随教师鼠标操作区域" />
+                <Style.Triggers>
+                  <DataTrigger Value="True" Binding="{Binding IsWindowCaptureBroadcast}">
+                    <Setter Property="IsEnabled" Value="False" />
+                    <Setter Property="FrameworkElement.ToolTip" Value="窗口采集模式下不支持鼠标焦点模式" />
+                  </DataTrigger>
+                  <DataTrigger Value="True" Binding="{Binding IsRegionBroadcast}">
+                    <Setter Property="IsEnabled" Value="False" />
+                    <Setter Property="FrameworkElement.ToolTip" Value="区域广播模式下不支持鼠标焦点模式" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </FrameworkElement.Style>
+          </CheckBox>
+          <Border Name="FocusRangePanel" Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="6" Padding="8,8,8,6" Margin="0,3,0,2">
+            <FrameworkElement.Style>
+              <Style TargetType="{x:Type Border}">
+                <Setter Property="Visibility" Value="Collapsed" />
+                <Style.Triggers>
+                  <DataTrigger Value="True" Binding="{Binding ElementName=ChkMouseFocus, Path=IsChecked}">
+                    <Setter Property="Visibility" Value="Visible" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </FrameworkElement.Style>
+            <StackPanel>
+              <Grid Margin="0,0,0,4">
+                <TextBlock Text="焦点范围 (屏幕高宽比)" FontSize="10" Foreground="#94A3B8" VerticalAlignment="Center" />
+                <TextBlock Name="TxtFocusPercent" FontSize="10" Foreground="#38BDF8" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center" Text="{Binding BroadcastFocusRangeText}" />
+              </Grid>
+              <Slider Name="SliderFocusPercent" Minimum="25" Maximum="85" SmallChange="1" LargeChange="5" TickFrequency="5" TickPlacement="None" IsSnapToTickEnabled="False" Margin="0,2,0,2" Cursor="Hand" Value="{Binding BroadcastFocusPercent, Mode=TwoWay}" ValueChanged="SliderFocusPercent_ValueChanged" PreviewMouseUp="SliderFocusPercent_PreviewMouseUp" />
+              <Grid Margin="0,3,0,0">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Button Name="BtnSnap35" Grid.Column="0" Content="35%" Tag="35" FontSize="10" FontWeight="SemiBold" Padding="2,3" Margin="1,0" Background="#334155" Foreground="#E2E8F0" BorderThickness="0" Cursor="Hand" ToolTip="屏幕高宽的 35% 区域" Click="BtnSnapPercent_Click" />
+                <Button Name="BtnSnap50" Grid.Column="1" Content="50%" Tag="50" FontSize="10" FontWeight="SemiBold" Padding="2,3" Margin="1,0" Background="#334155" Foreground="#E2E8F0" BorderThickness="0" Cursor="Hand" ToolTip="屏幕高宽的 50% 区域" Click="BtnSnapPercent_Click" />
+                <Button Name="BtnSnap70" Grid.Column="2" Content="70%" Tag="70" FontSize="10" FontWeight="SemiBold" Padding="2,3" Margin="1,0" Background="#334155" Foreground="#E2E8F0" BorderThickness="0" Cursor="Hand" ToolTip="屏幕高宽的 70% 区域" Click="BtnSnapPercent_Click" />
+              </Grid>
+              <CheckBox Content="显示跟随虚线框" Foreground="#94A3B8" FontSize="10" Margin="2,6,0,0" Cursor="Hand" ToolTip="在教师屏幕上显示鼠标焦点跟随的虚线指示框（学生端不会看到）" IsChecked="{Binding ShowMouseFocusOverlay}" />
+              <Button Name="BtnToggleFocusLock" Margin="0,8,0,2" Padding="6,4" Cursor="Hand" BorderThickness="1" Command="{Binding ToggleMouseFocusLockCommand}">
+                <FrameworkElement.Resources>
+                  <ResourceDictionary>
+                    <Style x:Key="{x:Type Border}" TargetType="{x:Type Border}">
+                      <Setter Property="Border.CornerRadius" Value="4" />
+                    </Style>
+                  </ResourceDictionary>
+                </FrameworkElement.Resources>
+                <FrameworkElement.Style>
+                  <Style TargetType="{x:Type Button}">
+                    <Setter Property="Background" Value="#1E293B" />
+                    <Setter Property="BorderBrush" Value="#38BDF8" />
+                    <Setter Property="Foreground" Value="#38BDF8" />
+                    <Setter Property="Content" Value="📌 锁定当前视野 (快捷键 Alt+Q)" />
+                    <Setter Property="FontSize" Value="10" />
+                    <Setter Property="FontWeight" Value="SemiBold" />
+                    <Setter Property="FrameworkElement.ToolTip" Value="点击或按快捷键 Alt+Q，将当前广播视野定格在原地，鼠标移动不再带动画面平移" />
+                    <Style.Triggers>
+                      <DataTrigger Value="True" Binding="{Binding IsMouseFocusLocked}">
+                        <Setter Property="Background" Value="#F59E0B" />
+                        <Setter Property="BorderBrush" Value="#D97706" />
+                        <Setter Property="Foreground" Value="#0F172A" />
+                        <Setter Property="Content" Value="🔒 视野已锁定 (按 Alt+Q 恢复跟随)" />
+                        <Setter Property="FrameworkElement.ToolTip" Value="当前视野已锁定定格。点击或按 Alt+Q 恢复鼠标跟随" />
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </FrameworkElement.Style>
+              </Button>
+            </StackPanel>
+          </Border>
+          <Border Height="1" Background="#334155" Margin="0,8" />
+          <TextBlock Text="学生端广播窗口布局" Foreground="#94A3B8" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,6" />
+          <UniformGrid Columns="2" Margin="0,2,0,4">
+            <Button Name="BtnLayoutLeftLarge" Margin="2" Padding="4,6" Background="#334155" Foreground="#FFFFFFFF" BorderThickness="0" Cursor="Hand" Tag="LeftLarge" ToolTip="靠左大分屏 (占 70% 宽，16:9 高清大画面，右侧 30% 留空实操；再次点击取消还原窗口)" Click="LayoutButton_Click">
+              <TextBlock Text="◧ 靠左分屏" FontSize="11" HorizontalAlignment="Center" />
+            </Button>
+            <Button Name="BtnLayoutCenterLarge" Margin="2" Padding="4,6" Background="#334155" Foreground="#FFFFFFFF" BorderThickness="0" Cursor="Hand" Tag="CenterLarge" ToolTip="居中大窗口 (占 70% 宽高居中，原版默认视窗；再次点击取消还原窗口)" Click="LayoutButton_Click">
+              <TextBlock Text="📺 居中大窗" FontSize="11" HorizontalAlignment="Center" />
+            </Button>
+          </UniformGrid>
+          <Button Name="BtnLayoutCustomRect" Margin="2,3,2,2" Padding="6,6" Background="#1E3A8A" Foreground="#FFFFFFFF" BorderThickness="0" Cursor="Hand" ToolTip="在屏幕上拖拽圈定学生端广播窗口的大小和位置" Click="CustomSelectRect_Click">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+              <TextBlock Name="TxtCustomRectLabel" Text="📐 圈定学生窗口范围..." FontSize="11" FontWeight="SemiBold" />
+            </StackPanel>
+          </Button>
+          <CheckBox Name="ChkFixedPosition" Content="📌 锁死窗口位置 (禁止移动)" Foreground="#FFFFFFFF" FontSize="12" Margin="2,6,0,2" Cursor="Hand" ToolTip="勾选时学生端窗口物理锁死在指定坐标不可移动；勾掉后学生才能自由移动位置" IsChecked="{Binding IsBroadcastWindowFixedPosition, Mode=TwoWay}" Click="ChkFixedPosition_Click" />
+          <Border Height="1" Background="#334155" Margin="0,8" />
+          <TextBlock Text="学生端权限" Foreground="#94A3B8" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,6" />
+          <CheckBox Name="ChkAllowRecord" Content="⏺ 允许学生端录屏" Foreground="#FFFFFFFF" FontSize="12" Margin="0,3" Cursor="Hand" IsChecked="{Binding AllowStudentBroadcastRecord, Mode=TwoWay}" Click="PermissionCheck_Changed" />
+          <CheckBox Name="ChkAllowYield" Content="⏱️ 允许学生端避让 (10s)" Foreground="#FFFFFFFF" FontSize="12" Margin="0,3" Cursor="Hand" IsChecked="{Binding AllowStudentBroadcastYield, Mode=TwoWay}" Click="PermissionCheck_Changed" />
+          <CheckBox Name="ChkAllowWindowAdjust" Content="📐 允许学生自主调窗" Foreground="#FFFFFFFF" FontSize="12" Margin="0,3" Cursor="Hand" ToolTip="勾选后学生端可以自行拖拽调整广播窗口大小；默认禁止" IsChecked="{Binding AllowStudentWindowAdjust, Mode=TwoWay}" Click="PermissionCheck_Changed" />
+          <Border Height="1" Background="#334155" Margin="0,8" />
+          <TextBlock Text="听课防挂机抽查" Foreground="#94A3B8" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,6" />
+          <CheckBox Content="🎯 开启随机抽查打卡" Foreground="#FFFFFFFF" FontSize="12" Margin="0,3" Cursor="Hand" ToolTip="广播期间随机弹出打卡加分窗口，超时扣分" IsChecked="{Binding EnableBroadcastAttentionCheck, Mode=TwoWay}" />
+          <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="6" Padding="8,6" Margin="0,4,0,6">
+            <FrameworkElement.Style>
+              <Style TargetType="{x:Type Border}">
+                <Setter Property="Visibility" Value="Collapsed" />
+                <Style.Triggers>
+                  <DataTrigger Value="True" Binding="{Binding EnableBroadcastAttentionCheck}">
+                    <Setter Property="Visibility" Value="Visible" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </FrameworkElement.Style>
+            <StackPanel>
+              <Grid Margin="0,0,0,5">
+                <TextBlock Text="抽查间隔" Foreground="#94A3B8" FontSize="11" VerticalAlignment="Center" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                  <TextBox Width="32" Padding="2,1" FontSize="11" TextAlignment="Center" Background="#1E293B" Foreground="#38BDF8" BorderBrush="#475569" Text="{Binding BroadcastAttentionCheckMinMinutes, UpdateSourceTrigger=LostFocus}" />
+                  <TextBlock Text="~" Foreground="#94A3B8" FontSize="11" Margin="3,0" VerticalAlignment="Center" />
+                  <TextBox Width="32" Padding="2,1" FontSize="11" TextAlignment="Center" Background="#1E293B" Foreground="#38BDF8" BorderBrush="#475569" Text="{Binding BroadcastAttentionCheckMaxMinutes, UpdateSourceTrigger=LostFocus}" />
+                  <TextBlock Text="分钟" Foreground="#94A3B8" FontSize="11" Margin="3,0,0,0" VerticalAlignment="Center" />
+                </StackPanel>
+              </Grid>
+              <Grid>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                  <TextBlock Text="限时" Foreground="#94A3B8" FontSize="11" VerticalAlignment="Center" />
+                  <TextBox Width="26" Padding="2,1" FontSize="11" TextAlignment="Center" Background="#1E293B" Foreground="#FCD34D" BorderBrush="#475569" Margin="3,0,1,0" Text="{Binding BroadcastAttentionCheckTimeoutSeconds, UpdateSourceTrigger=LostFocus}" />
+                  <TextBlock Text="秒" Foreground="#94A3B8" FontSize="11" VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                  <TextBlock Text="+" Foreground="#10B981" FontSize="11" FontWeight="Bold" VerticalAlignment="Center" />
+                  <TextBox Width="22" Padding="2,1" FontSize="11" TextAlignment="Center" Background="#1E293B" Foreground="#10B981" BorderBrush="#475569" Text="{Binding BroadcastAttentionCheckRewardPoints, UpdateSourceTrigger=LostFocus}" />
+                  <TextBlock Text=" / -" Foreground="#EF4444" FontSize="11" FontWeight="Bold" Margin="2,0" VerticalAlignment="Center" />
+                  <TextBox Width="22" Padding="2,1" FontSize="11" TextAlignment="Center" Background="#1E293B" Foreground="#EF4444" BorderBrush="#475569" Text="{Binding BroadcastAttentionCheckPenaltyPoints, UpdateSourceTrigger=LostFocus}" />
+                  <TextBlock Text="分" Foreground="#94A3B8" FontSize="11" VerticalAlignment="Center" Margin="2,0,0,0" />
+                </StackPanel>
+              </Grid>
+            </StackPanel>
+          </Border>
+          <Button Content="⚡ 立即全班抽查" Margin="0,0,0,2" Padding="6,5" Background="#10B981" Foreground="#FFFFFFFF" FontWeight="SemiBold" BorderThickness="0" Cursor="Hand" ToolTip="立即向全班所有学生推送打卡加分弹窗" Command="{Binding TriggerAttentionCheckCommand}" />
+        </StackPanel>
+      </Border>
+    </Popup>
+  </Grid>
+</Window>

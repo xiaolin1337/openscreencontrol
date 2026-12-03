@@ -1,0 +1,527 @@
+<Window x:Class="TeacherApp.Views.RollCallWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="点名列表" ResizeMode="CanResize" WindowStartupLocation="CenterOwner" Background="#F8FAFC" Width="1110" Height="640" MinWidth="980" MinHeight="460" xmlns:views="clr-namespace:TeacherApp.Views;assembly=TeacherApp">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Style x:Key="{x:Type MenuItem}" TargetType="{x:Type MenuItem}">
+        <Setter Property="Padding" Value="10,5" />
+        <Setter Property="Foreground" Value="#1E293B" />
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type MenuItem}">
+              <Grid>
+                <Border Name="Border" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Padding="{TemplateBinding Control.Padding}" CornerRadius="4" Margin="2,1" SnapsToDevicePixels="True">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <ContentPresenter Grid.Column="0" ContentSource="Header" RecognizesAccessKey="True" VerticalAlignment="Center" Margin="0,0,10,0" />
+                    <TextBlock Name="CheckMark" Grid.Column="1" Text="✓" Foreground="#3B82F6" FontWeight="Bold" VerticalAlignment="Center" Visibility="Collapsed" />
+                    <TextBlock Name="SubmenuArrow" Grid.Column="2" Text="›" FontWeight="Bold" FontSize="14" Margin="8,0,0,0" Foreground="#94A3B8" VerticalAlignment="Center" Visibility="Collapsed" />
+                  </Grid>
+                </Border>
+                <Popup Name="PART_Popup" Placement="Right" HorizontalOffset="-4" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade" IsOpen="{Binding IsSubmenuOpen, RelativeSource={RelativeSource TemplatedParent}}">
+                  <Border Background="#FFFFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="2" MinWidth="120">
+                    <UIElement.Effect>
+                      <DropShadowEffect Color="#94A3B8" BlurRadius="16" ShadowDepth="4" Direction="270" Opacity="0.2" />
+                    </UIElement.Effect>
+                    <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle" />
+                  </Border>
+                </Popup>
+              </Grid>
+              <ControlTemplate.Triggers>
+                <Trigger Property="MenuItem.IsChecked" Value="True">
+                  <Setter TargetName="CheckMark" Property="Visibility" Value="Visible" />
+                </Trigger>
+                <Trigger Property="MenuItem.IsHighlighted" Value="True">
+                  <Setter TargetName="Border" Property="Border.Background" Value="#DBEAFE" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter Property="Foreground" Value="#9CA3AF" />
+                </Trigger>
+                <Trigger Property="MenuItem.Role" Value="SubmenuHeader">
+                  <Setter TargetName="SubmenuArrow" Property="Visibility" Value="Visible" />
+                </Trigger>
+                <Trigger Property="MenuItem.Role" Value="TopLevelHeader">
+                  <Setter TargetName="SubmenuArrow" Property="Visibility" Value="Visible" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="{x:Type ContextMenu}" TargetType="{x:Type ContextMenu}">
+        <Setter Property="Background" Value="#FFFFFF" />
+        <Setter Property="BorderBrush" Value="#E2E8F0" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="4" />
+        <Setter Property="ContextMenu.HasDropShadow" Value="True" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type ContextMenu}">
+              <Border Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Control.Padding}" SnapsToDevicePixels="True">
+                <UIElement.Effect>
+                  <DropShadowEffect Color="#94A3B8" BlurRadius="16" ShadowDepth="4" Direction="270" Opacity="0.18" />
+                </UIElement.Effect>
+                <ScrollViewer CanContentScroll="True">
+                  <ItemsPresenter SnapsToDevicePixels="True" />
+                </ScrollViewer>
+              </Border>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <DataTemplate x:Key="StudentItemTemplate">
+        <Border Margin="3" Padding="8,5" CornerRadius="5" BorderThickness="1" Height="{Binding ItemCardHeight, RelativeSource={RelativeSource AncestorType=Window}}">
+          <FrameworkElement.Style>
+            <Style TargetType="{x:Type Border}">
+              <Setter Property="Background" Value="#F1F5F9" />
+              <Setter Property="BorderBrush" Value="#E2E8F0" />
+              <Style.Triggers>
+                <DataTrigger Value="0" Binding="{Binding StatusTag}">
+                  <Setter Property="Background" Value="#F0FDF4" />
+                  <Setter Property="BorderBrush" Value="#BBF7D0" />
+                </DataTrigger>
+                <DataTrigger Value="2" Binding="{Binding StatusTag}">
+                  <Setter Property="Background" Value="#FFFBEB" />
+                  <Setter Property="BorderBrush" Value="#FDE68A" />
+                </DataTrigger>
+                <DataTrigger Value="3" Binding="{Binding StatusTag}">
+                  <Setter Property="Background" Value="#FEF2F2" />
+                  <Setter Property="BorderBrush" Value="#FECACA" />
+                </DataTrigger>
+                <DataTrigger Value="4" Binding="{Binding StatusTag}">
+                  <Setter Property="Background" Value="#EFF6FF" />
+                  <Setter Property="BorderBrush" Value="#BFDBFE" />
+                </DataTrigger>
+                <DataTrigger Value="5" Binding="{Binding StatusTag}">
+                  <Setter Property="Background" Value="#F5F3FF" />
+                  <Setter Property="BorderBrush" Value="#DDD6FE" />
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </FrameworkElement.Style>
+          <FrameworkElement.ContextMenu>
+            <ContextMenu>
+              <MenuItem Header="📋 复制">
+                <MenuItem Header="👤 复制姓名" Click="MenuCopyStudentName_Click" />
+                <MenuItem Header="🆔 复制学号" Click="MenuCopyStudentNumber_Click" />
+              </MenuItem>
+              <Separator />
+              <MenuItem Header="临时请假（本堂课）">
+                <MenuItem Header="🤒 标记为【病假】" Click="MenuMarkSickLeave_Click" />
+                <MenuItem Header="💼 标记为【事假】" Click="MenuMarkPersonalLeave_Click" />
+                <MenuItem Header="🏢 标记为【公假】" Click="MenuMarkOfficialLeave_Click" />
+                <MenuItem Header="📝 标记为【请假（通用）】" Click="MenuMarkExcused_Click" />
+              </MenuItem>
+              <MenuItem Header="长期不在班">
+                <MenuItem Header="🌟 标记为【精英班】" Click="MenuMarkEliteClass_Click" />
+                <MenuItem Header="🚀 标记为【项目班】" Click="MenuMarkProjectClass_Click" />
+                <MenuItem Header="🏛 标记为【长期公假】" Click="MenuMarkLongTermOfficialLeave_Click" />
+                <Separator />
+                <MenuItem Header="⏸ 标记为【休学】" Click="MenuMarkOnLeave_Click" />
+                <MenuItem Header="❌ 标记为【退学】" Click="MenuMarkWithdrawn_Click" />
+              </MenuItem>
+              <Separator />
+              <MenuItem Header="🔄 恢复为【正常在读】" Click="MenuRestoreNormal_Click" />
+            </ContextMenu>
+          </FrameworkElement.ContextMenu>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="26" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Width="3" CornerRadius="2" Margin="0,1,5,1" Background="{Binding ClassColor}" Visibility="{Binding ClassStripVisibility}" />
+            <TextBlock Grid.Column="1" FontSize="11" Foreground="#94A3B8" VerticalAlignment="Center" HorizontalAlignment="Center" Text="{Binding IndexText}" />
+            <StackPanel Grid.Column="2" Margin="4,0,0,0" VerticalAlignment="Center">
+              <TextBlock FontSize="12" FontWeight="Medium" Foreground="#1E293B" Text="{Binding StudentName}" />
+              <StackPanel Orientation="Horizontal">
+                <TextBlock FontSize="10" Foreground="#94A3B8" Text="{Binding StudentNumber}" />
+                <TextBlock FontSize="10" Foreground="#64748B" Margin="6,0,0,0" Text="{Binding ClassName}" />
+              </StackPanel>
+            </StackPanel>
+            <TextBlock Grid.Column="3" FontSize="11" VerticalAlignment="Center" Text="{Binding StatusLabel}">
+              <FrameworkElement.Style>
+                <Style TargetType="{x:Type TextBlock}">
+                  <Setter Property="Foreground" Value="#94A3B8" />
+                  <Style.Triggers>
+                    <DataTrigger Value="0" Binding="{Binding StatusTag}">
+                      <Setter Property="Foreground" Value="#10B981" />
+                    </DataTrigger>
+                    <DataTrigger Value="2" Binding="{Binding StatusTag}">
+                      <Setter Property="Foreground" Value="#D97706" />
+                    </DataTrigger>
+                    <DataTrigger Value="3" Binding="{Binding StatusTag}">
+                      <Setter Property="Foreground" Value="#EF4444" />
+                    </DataTrigger>
+                    <DataTrigger Value="4" Binding="{Binding StatusTag}">
+                      <Setter Property="Foreground" Value="#2563EB" />
+                    </DataTrigger>
+                    <DataTrigger Value="5" Binding="{Binding StatusTag}">
+                      <Setter Property="Foreground" Value="#7C3AED" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </FrameworkElement.Style>
+            </TextBlock>
+          </Grid>
+        </Border>
+      </DataTemplate>
+      <Style x:Key="ToolBtn" TargetType="{x:Type Button}">
+        <Setter Property="Background" Value="#F1F5F9" />
+        <Setter Property="BorderBrush" Value="#CBD5E1" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="#475569" />
+        <Setter Property="Padding" Value="10,4" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Style.Triggers>
+          <Trigger Property="UIElement.IsMouseOver" Value="True">
+            <Setter Property="Background" Value="#E2E8F0" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+      <TextBlock Name="TitleText" FontSize="16" FontWeight="Bold" Foreground="#1E293B" VerticalAlignment="Center" />
+      <TextBlock Name="CountText" FontSize="12" Foreground="#64748B" VerticalAlignment="Center" Margin="10,0,0,0" />
+    </StackPanel>
+    <Border Name="ClassStatsBorder" Grid.Row="1" Visibility="Collapsed" Background="#EFF6FF" BorderBrush="#BFDBFE" BorderThickness="1" CornerRadius="5" Padding="10,6" Margin="0,0,0,8">
+      <StackPanel>
+        <TextBlock Text="合班分班到课情况" FontSize="11" FontWeight="SemiBold" Foreground="#1D4ED8" />
+        <ItemsControl Name="ClassStatsItems" Margin="0,4,0,0">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <WrapPanel />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Border Background="#FFFFFFFF" BorderBrush="#DBEAFE" BorderThickness="1" CornerRadius="4" Padding="8,3" Margin="0,0,6,4">
+                <StackPanel Orientation="Horizontal">
+                  <Border Width="3" CornerRadius="2" Margin="0,0,6,0" Background="{Binding ClassColor}" />
+                  <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#1E293B" VerticalAlignment="Center" Text="{Binding DisplayClassName}" ToolTip="{Binding ClassName}" />
+                  <TextBlock FontSize="11" Foreground="#475569" Margin="6,0,0,0" VerticalAlignment="Center" Text="{Binding SummaryText}" />
+                  <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#10B981" Margin="6,0,0,0" VerticalAlignment="Center" Text="{Binding RateText}" />
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </Border>
+    <Border Grid.Row="2" Background="#FFFFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="8,5" Margin="0,0,0,8">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="220" />
+          <ColumnDefinition Width="1" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Border Grid.Column="0" Background="#F8FAFC" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="🔍" FontSize="11" Foreground="#94A3B8" VerticalAlignment="Center" Margin="2,0,6,0" />
+            <TextBox Name="SearchBox" Grid.Column="1" BorderThickness="0" Background="#00FFFFFF" FontSize="12" VerticalAlignment="Center" Padding="0,2" TextChanged="SearchBox_TextChanged" KeyDown="SearchBox_KeyDown" />
+            <TextBlock Name="SearchPlaceholder" Grid.Column="1" Text="搜姓名 / 拼音首字母 / 学号 / 点名号..." FontSize="11" Foreground="#94A3B8" VerticalAlignment="Center" IsHitTestVisible="False" Margin="2,0,0,0" />
+            <Button Name="ClearSearchBtn" Grid.Column="2" Content="✕" Width="18" Height="18" Padding="0" FontSize="10" Foreground="#64748B" Background="#00FFFFFF" BorderThickness="0" Cursor="Hand" Visibility="Collapsed" ToolTip="清空搜索 (ESC)" Click="ClearSearchBtn_Click" />
+          </Grid>
+        </Border>
+        <Rectangle Grid.Column="1" Fill="#E2E8F0" Margin="8,2" VerticalAlignment="Stretch" />
+        <ScrollViewer Grid.Column="2" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" VerticalAlignment="Center" PreviewMouseWheel="LetterScrollViewer_PreviewMouseWheel">
+          <WrapPanel Name="LetterBarPanel" VerticalAlignment="Center" />
+        </ScrollViewer>
+      </Grid>
+    </Border>
+    <Grid Row="3" Margin="0,0,0,10">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+        <TextBlock Name="ClassFilterLabel" Text="班级：" FontSize="12" Foreground="#475569" VerticalAlignment="Center" Visibility="Collapsed" />
+        <ComboBox Name="ClassFilterCb" Width="130" VerticalAlignment="Center" FontSize="11" Margin="4,0,14,0" Visibility="Collapsed" SelectionChanged="ClassFilterChanged" />
+        <CheckBox Name="HideWithdrawnCb" Content="隐藏退学" IsChecked="True" FontSize="12" Foreground="#475569" VerticalAlignment="Center" Margin="0,0,12,0" Checked="FilterChanged" Unchecked="FilterChanged" />
+        <CheckBox Name="HideOnLeaveCb" Content="隐藏休学" IsChecked="False" FontSize="12" Foreground="#475569" VerticalAlignment="Center" Margin="0,0,10,0" Checked="FilterChanged" Unchecked="FilterChanged" />
+        <CheckBox Name="HideLongTermCb" Content="隐藏长期不在班" IsChecked="False" FontSize="12" Foreground="#475569" VerticalAlignment="Center" Margin="0,0,12,0" Checked="FilterChanged" Unchecked="FilterChanged" />
+        <TextBlock Text="在线：" FontSize="12" Foreground="#10B981" VerticalAlignment="Center" Margin="12,0,0,0" />
+        <TextBlock Name="OnlineCountText" FontSize="12" FontWeight="SemiBold" Foreground="#10B981" VerticalAlignment="Center" />
+        <TextBlock Text="  离线/未知：" FontSize="12" Foreground="#94A3B8" VerticalAlignment="Center" />
+        <TextBlock Name="OfflineCountText" FontSize="12" FontWeight="SemiBold" Foreground="#94A3B8" VerticalAlignment="Center" />
+        <TextBlock Text="列数：" FontSize="12" Foreground="#475569" VerticalAlignment="Center" Margin="16,0,0,0" />
+        <ComboBox Name="ColumnsCb" Width="75" SelectedIndex="4" VerticalAlignment="Center" FontSize="11" Margin="4,0,0,0" SelectionChanged="ColumnsChanged">
+          <ComboBoxItem Content="1 列" Tag="1" />
+          <ComboBoxItem Content="2 列" Tag="2" />
+          <ComboBoxItem Content="3 列" Tag="3" />
+          <ComboBoxItem Content="4 列" Tag="4" />
+          <ComboBoxItem Content="5 列" Tag="5" />
+          <ComboBoxItem Content="6 列" Tag="6" />
+        </ComboBox>
+        <TextBlock Text="行数：" FontSize="12" Foreground="#475569" VerticalAlignment="Center" Margin="14,0,0,0" />
+        <ComboBox Name="RowsCb" Width="75" SelectedIndex="0" VerticalAlignment="Center" FontSize="11" Margin="4,0,0,0" SelectionChanged="RowsChanged">
+          <ComboBoxItem Content="自适应" Tag="0" />
+          <ComboBoxItem Content="4 行" Tag="4" />
+          <ComboBoxItem Content="6 行" Tag="6" />
+          <ComboBoxItem Content="8 行" Tag="8" />
+          <ComboBoxItem Content="10 行" Tag="10" />
+          <ComboBoxItem Content="12 行" Tag="12" />
+          <ComboBoxItem Content="15 行" Tag="15" />
+          <ComboBoxItem Content="20 行" Tag="20" />
+        </ComboBox>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+        <Button Name="ExportBtn" Content="⬇ 导出考勤" Style="{StaticResource ToolBtn}" Margin="0,0,8,0" Click="ExportAttendance_Click">
+          <FrameworkElement.Resources>
+            <ResourceDictionary>
+              <Style x:Key="{x:Type Border}" TargetType="{x:Type Border}">
+                <Setter Property="Border.CornerRadius" Value="4" />
+              </Style>
+            </ResourceDictionary>
+          </FrameworkElement.Resources>
+        </Button>
+        <Button Name="CollectRollCallBtn" Content="📋 收集点名号" Style="{StaticResource ToolBtn}" Click="CollectRollCallOrders_Click">
+          <FrameworkElement.Resources>
+            <ResourceDictionary>
+              <Style x:Key="{x:Type Border}" TargetType="{x:Type Border}">
+                <Setter Property="Border.CornerRadius" Value="4" />
+              </Style>
+            </ResourceDictionary>
+          </FrameworkElement.Resources>
+        </Button>
+      </StackPanel>
+    </Grid>
+    <Grid Row="4">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="230" />
+      </Grid.ColumnDefinitions>
+      <Border Name="NormalListBorder" Grid.Column="0" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Background="#FFFFFFFF" Padding="8" Visibility="Visible">
+        <Grid>
+          <ScrollViewer Name="NormalScrollViewer" VerticalScrollBarVisibility="Auto" SizeChanged="NormalScrollViewer_SizeChanged">
+            <ItemsControl Name="StudentItemsControl" VerticalAlignment="Top" ItemTemplate="{StaticResource StudentItemTemplate}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <UniformGrid Name="StudentGrid" VerticalAlignment="Top" Columns="{Binding ColumnsCount, RelativeSource={RelativeSource AncestorType=Window}}" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+            </ItemsControl>
+          </ScrollViewer>
+          <Border Name="EmptySearchResultBorder" Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="20">
+            <StackPanel HorizontalAlignment="Center">
+              <TextBlock Text="🔍" FontSize="32" HorizontalAlignment="Center" Margin="0,0,0,8" />
+              <TextBlock Text="未找到匹配的学生" FontSize="14" FontWeight="SemiBold" Foreground="#64748B" HorizontalAlignment="Center" />
+              <TextBlock Text="可尝试输入学号、汉字姓名或姓名拼音简拼（如 'zs'）" FontSize="12" Foreground="#94A3B8" HorizontalAlignment="Center" Margin="0,4,0,12" />
+              <Button Content="清空搜索与筛选" Style="{StaticResource ToolBtn}" HorizontalAlignment="Center" Click="ClearSearchBtn_Click" />
+            </StackPanel>
+          </Border>
+        </Grid>
+      </Border>
+      <Border Name="CollectListBorder" Grid.Column="0" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Background="#FFFFFFFF" Padding="12" Visibility="Collapsed">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <Grid Row="0" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+              <TextBlock Text="正在收集学生点名号填写" FontSize="14" FontWeight="Bold" Foreground="#475569" />
+              <TextBlock Name="MergedOrderHint" Visibility="Collapsed" FontSize="11" Foreground="#1D4ED8" Margin="0,3,0,0" TextWrapping="Wrap" />
+              <WrapPanel Margin="0,4,0,0">
+                <TextBlock Text="已提交：" FontSize="12" Foreground="#475569" />
+                <TextBlock Name="SubmittedCountText" Text="0" FontSize="12" FontWeight="Bold" Foreground="#10B981" />
+                <TextBlock Name="TotalCountText" Text=" / 0" FontSize="12" Foreground="#475569" />
+                <TextBlock Text="  待提交：" FontSize="12" Foreground="#475569" Margin="16,0,0,0" />
+                <TextBlock Name="PendingCountText" Text="0" FontSize="12" FontWeight="Bold" Foreground="#F59E0B" />
+                <TextBlock Text="  冲突：" FontSize="12" Foreground="#475569" Margin="16,0,0,0" />
+                <TextBlock Name="ConflictCountText" Text="0" FontSize="12" FontWeight="Bold" Foreground="#EF4444" />
+              </WrapPanel>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+              <TextBlock Name="SyncStatusText" Text="" FontSize="11" Foreground="#10B981" VerticalAlignment="Center" Margin="0,0,8,0" />
+              <Button Content="🔄 补发给未交同学" Style="{StaticResource ToolBtn}" Padding="8,4" Click="ResendToUnsubmitted_Click">
+                <FrameworkElement.Resources>
+                  <ResourceDictionary>
+                    <Style x:Key="{x:Type Border}" TargetType="{x:Type Border}">
+                      <Setter Property="Border.CornerRadius" Value="4" />
+                    </Style>
+                  </ResourceDictionary>
+                </FrameworkElement.Resources>
+              </Button>
+            </StackPanel>
+          </Grid>
+          <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+              <ItemsControl Name="SubmittedItemsControl" ItemTemplate="{StaticResource StudentItemTemplate}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <UniformGrid Name="SubmittedGrid" Columns="{Binding ColumnsCount, RelativeSource={RelativeSource AncestorType=Window}}" />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+              </ItemsControl>
+              <Grid Name="SeparatorGrid" Margin="0,12">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Line Grid.Column="0" X1="0" Y1="0" X2="1" Y2="0" Stretch="Fill" Stroke="#CBD5E1" StrokeThickness="1" StrokeDashArray="4 4" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Text="------------ 待提交 ----------------" FontSize="11" Foreground="#94A3B8" Margin="8,0" VerticalAlignment="Center" />
+                <Line Grid.Column="2" X1="0" Y1="0" X2="1" Y2="0" Stretch="Fill" Stroke="#CBD5E1" StrokeThickness="1" StrokeDashArray="4 4" VerticalAlignment="Center" />
+              </Grid>
+              <ItemsControl Name="PendingItemsControl" ItemTemplate="{StaticResource StudentItemTemplate}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <UniformGrid Name="PendingGrid" Columns="{Binding ColumnsCount, RelativeSource={RelativeSource AncestorType=Window}}" />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+              </ItemsControl>
+            </StackPanel>
+          </ScrollViewer>
+          <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Name="FinishCollectBtn" Content="结束填写并确认生效" Padding="12,6" FontSize="12" Foreground="#FFFFFFFF" Background="#10B981" BorderThickness="0" Margin="0,0,10,0" Cursor="Hand" Click="FinishCollect_Click">
+              <FrameworkElement.Resources>
+                <ResourceDictionary>
+                  <Style x:Key="{x:Type Border}" TargetType="{x:Type Border}">
+                    <Setter Property="Border.CornerRadius" Value="4" />
+                  </Style>
+                </ResourceDictionary>
+              </FrameworkElement.Resources>
+            </Button>
+            <Button Name="CancelCollectBtn" Content="取消本次填写" Padding="12,6" FontSize="12" Foreground="#475569" Background="#F1F5F9" BorderBrush="#CBD5E1" BorderThickness="1" Cursor="Hand" Click="CancelCollect_Click">
+              <FrameworkElement.Resources>
+                <ResourceDictionary>
+                  <Style x:Key="{x:Type Border}" TargetType="{x:Type Border}">
+                    <Setter Property="Border.CornerRadius" Value="4" />
+                  </Style>
+                </ResourceDictionary>
+              </FrameworkElement.Resources>
+            </Button>
+          </StackPanel>
+        </Grid>
+      </Border>
+      <Border Name="VersionSidebarBorder" Grid.Column="2" Margin="12,0,0,0" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Background="#FFFFFFFF" Padding="10">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <Grid Row="0" Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="📋 名单版本" FontSize="13" FontWeight="Bold" Foreground="#475569" VerticalAlignment="Center" />
+            <Button Name="RefreshCloudBtn" Grid.Column="1" Content="🔄 刷云端" FontSize="10" Padding="5,2" Background="#00FFFFFF" BorderBrush="#CBD5E1" Foreground="#475569" Cursor="Hand" Click="RefreshCloud_Click" />
+          </Grid>
+          <Border Name="OrderConflictBorder" Grid.Row="1" Visibility="Collapsed" Background="#FEF3C7" BorderBrush="#FCD34D" BorderThickness="1" CornerRadius="4" Padding="6,4" Margin="0,0,0,8">
+            <StackPanel>
+              <TextBlock Name="OrderConflictText" FontSize="10" Foreground="#92400E" TextWrapping="Wrap" />
+              <Button Name="FixOrderConflictBtn" Content="按班级分段重排" FontSize="10" Margin="0,4,0,0" Padding="6,2" Background="#F59E0B" Foreground="#FFFFFFFF" BorderThickness="0" Cursor="Hand" Click="FixOrderConflict_Click">
+                <FrameworkElement.Resources>
+                  <ResourceDictionary>
+                    <Style x:Key="{x:Type Border}" TargetType="{x:Type Border}">
+                      <Setter Property="Border.CornerRadius" Value="3" />
+                    </Style>
+                  </ResourceDictionary>
+                </FrameworkElement.Resources>
+              </Button>
+            </StackPanel>
+          </Border>
+          <ListBox Name="VersionListBox" Grid.Row="2" BorderThickness="0" Background="#00FFFFFF" ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="VersionListBox_SelectionChanged">
+            <ItemsControl.ItemContainerStyle>
+              <Style TargetType="{x:Type ListBoxItem}">
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="Margin" Value="0,2" />
+                <Setter Property="Background" Value="#00FFFFFF" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+              </Style>
+            </ItemsControl.ItemContainerStyle>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border Name="ItemBorder" CornerRadius="4" BorderThickness="1" BorderBrush="#E2E8F0" Background="#F8FAFC" Padding="6,4">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                      <TextBlock FontSize="12" FontWeight="SemiBold" Foreground="#334155" TextTrimming="CharacterEllipsis" Text="{Binding Name}" />
+                      <TextBlock FontSize="10" Foreground="#64748B" Margin="0,2,0,0" Text="{Binding InfoText}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="4,0,0,0">
+                      <Button Content="☁️" ToolTip="同步上传至云端" Width="22" Height="22" Margin="0,0,4,0" Background="#00FFFFFF" BorderThickness="0" Cursor="Hand" Tag="{Binding}" Click="SyncToCloud_Click">
+                        <FrameworkElement.Style>
+                          <Style TargetType="{x:Type Button}">
+                            <Setter Property="Foreground" Value="#94A3B8" />
+                            <Style.Triggers>
+                              <DataTrigger Value="True" Binding="{Binding IsSynced}">
+                                <Setter Property="Foreground" Value="#10B981" />
+                                <Setter Property="FrameworkElement.ToolTip" Value="已同步至云端" />
+                              </DataTrigger>
+                              <DataTrigger Value="True" Binding="{Binding IsSystem}">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                              </DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </FrameworkElement.Style>
+                      </Button>
+                      <Button Content="✏️" ToolTip="重命名" Width="22" Height="22" Margin="0,0,4,0" Background="#00FFFFFF" BorderThickness="0" Cursor="Hand" Tag="{Binding}" Click="RenameVersion_Click">
+                        <FrameworkElement.Style>
+                          <Style TargetType="{x:Type Button}">
+                            <Setter Property="Visibility" Value="Visible" />
+                            <Style.Triggers>
+                              <DataTrigger Value="True" Binding="{Binding IsSystem}">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                              </DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </FrameworkElement.Style>
+                      </Button>
+                      <Button Content="❌" ToolTip="删除" Width="22" Height="22" Background="#00FFFFFF" BorderThickness="0" Cursor="Hand" Tag="{Binding}" Click="DeleteVersion_Click">
+                        <FrameworkElement.Style>
+                          <Style TargetType="{x:Type Button}">
+                            <Setter Property="Visibility" Value="Visible" />
+                            <Style.Triggers>
+                              <DataTrigger Value="True" Binding="{Binding IsSystem}">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                              </DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </FrameworkElement.Style>
+                      </Button>
+                    </StackPanel>
+                  </Grid>
+                </Border>
+                <DataTemplate.Triggers>
+                  <DataTrigger Value="True" Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}">
+                    <Setter TargetName="ItemBorder" Property="Border.Background" Value="#EFF6FF" />
+                    <Setter TargetName="ItemBorder" Property="Border.BorderBrush" Value="#3B82F6" />
+                  </DataTrigger>
+                </DataTemplate.Triggers>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ListBox>
+        </Grid>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>
