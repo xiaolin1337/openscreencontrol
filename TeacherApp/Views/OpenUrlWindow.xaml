@@ -1,0 +1,469 @@
+﻿<Window x:Class="TeacherApp.Views.OpenUrlWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:converters="clr-namespace:TeacherApp.Converters" Title="打开网址 / 随堂练习分发管理" Width="880" Height="680" WindowStartupLocation="CenterOwner" ResizeMode="CanResizeWithGrip" MinWidth="800" MinHeight="600" Background="#F8FAFC" TextOptions.TextFormattingMode="Display" UseLayoutRounding="True" xmlns:views="clr-namespace:TeacherApp.Views">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <BooleanToVisibilityConverter x:Key="BoolToVis" />
+      <converters:InverseBoolToVisibilityConverter x:Key="InverseBoolToVis" />
+      <Style x:Key="ModernTabItem" TargetType="{x:Type TabItem}">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Padding" Value="8,6" />
+        <Setter Property="Foreground" Value="#64748B" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type TabItem}">
+              <Border Name="TabBorder" BorderThickness="0,0,0,2" BorderBrush="#00FFFFFF" Padding="{TemplateBinding Control.Padding}" Background="#00FFFFFF" Margin="0,0,4,0" Cursor="Hand">
+                <ContentPresenter ContentSource="Header" HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="TabItem.IsSelected" Value="True">
+                  <Setter TargetName="TabBorder" Property="Border.BorderBrush" Value="#2563EB" />
+                  <Setter Property="Foreground" Value="#2563EB" />
+                </Trigger>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter Property="Foreground" Value="#1D4ED8" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="PrimaryBtn" TargetType="{x:Type Button}">
+        <Setter Property="Background" Value="#2563EB" />
+        <Setter Property="Foreground" Value="#FFFFFFFF" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Padding" Value="20,8" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="bd" Background="{TemplateBinding Control.Background}" CornerRadius="6" Padding="{TemplateBinding Control.Padding}">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="bd" Property="Border.Background" Value="#1D4ED8" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="bd" Property="Border.Background" Value="#1E40AF" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="SecondaryBtn" TargetType="{x:Type Button}" BasedOn="{StaticResource PrimaryBtn}">
+        <Setter Property="Background" Value="#E2E8F0" />
+        <Setter Property="Foreground" Value="#475569" />
+        <Style.Triggers>
+          <Trigger Property="UIElement.IsMouseOver" Value="True">
+            <Setter Property="Background" Value="#CBD5E1" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="WarningBtn" TargetType="{x:Type Button}" BasedOn="{StaticResource PrimaryBtn}">
+        <Setter Property="Background" Value="#F59E0B" />
+        <Setter Property="Foreground" Value="#0F172A" />
+        <Style.Triggers>
+          <Trigger Property="UIElement.IsMouseOver" Value="True">
+            <Setter Property="Background" Value="#FBBF24" />
+          </Trigger>
+          <Trigger Property="IsPressed" Value="True">
+            <Setter Property="Background" Value="#D97706" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="DangerSmallBtn" TargetType="{x:Type Button}">
+        <Setter Property="Background" Value="#FEE2E2" />
+        <Setter Property="Foreground" Value="#DC2626" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Padding" Value="10,5" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="bd" Background="{TemplateBinding Control.Background}" CornerRadius="4" Padding="{TemplateBinding Control.Padding}">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="bd" Property="Border.Background" Value="#EF4444" />
+                  <Setter Property="Foreground" Value="#FFFFFFFF" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter TargetName="bd" Property="Border.Background" Value="#F1F5F9" />
+                  <Setter Property="Foreground" Value="#94A3B8" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="SuccessSmallBtn" TargetType="{x:Type Button}">
+        <Setter Property="Background" Value="#F0FDF4" />
+        <Setter Property="Foreground" Value="#15803D" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Padding" Value="12,5" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="#86EFAC" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="bd" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" CornerRadius="4" Padding="{TemplateBinding Control.Padding}">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="bd" Property="Border.Background" Value="#16A34A" />
+                  <Setter TargetName="bd" Property="Border.BorderBrush" Value="#16A34A" />
+                  <Setter Property="Foreground" Value="#FFFFFFFF" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="bd" Property="Border.Background" Value="#15803D" />
+                  <Setter TargetName="bd" Property="Border.BorderBrush" Value="#15803D" />
+                  <Setter Property="Foreground" Value="#FFFFFFFF" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="WarningSmallBtn" TargetType="{x:Type Button}">
+        <Setter Property="Background" Value="#FEF3C7" />
+        <Setter Property="Foreground" Value="#B45309" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Padding" Value="10,5" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="#FDE68A" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="bd" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" CornerRadius="4" Padding="{TemplateBinding Control.Padding}">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="bd" Property="Border.Background" Value="#F59E0B" />
+                  <Setter TargetName="bd" Property="Border.BorderBrush" Value="#F59E0B" />
+                  <Setter Property="Foreground" Value="#FFFFFFFF" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="ModernActionSmallBtn" TargetType="{x:Type Button}">
+        <Setter Property="Background" Value="#EFF6FF" />
+        <Setter Property="Foreground" Value="#1D4ED8" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Padding" Value="10,5" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="#BFDBFE" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="bd" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" CornerRadius="4" Padding="{TemplateBinding Control.Padding}">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="bd" Property="Border.Background" Value="#2563EB" />
+                  <Setter TargetName="bd" Property="Border.BorderBrush" Value="#2563EB" />
+                  <Setter Property="Foreground" Value="#FFFFFFFF" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="20">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <StackPanel Grid.Row="0" Margin="0,0,0,12">
+      <TextBlock Text="🌐 随堂练习分发与网址管理" FontSize="16" FontWeight="Bold" Foreground="#1E293B" />
+      <TextBlock Text="支持下发多个 HTML 互动习题，实时监控分发历史，并可随时远程收回/关闭学生端做题窗口" FontSize="12" Foreground="#64748B" Margin="0,4,0,0" />
+    </StackPanel>
+    <TabControl Name="MainTabControl" Grid.Row="1" Background="#00FFFFFF" BorderThickness="0" SelectionChanged="MainTabControl_SelectionChanged">
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate>
+          <StackPanel Orientation="Horizontal" />
+        </ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+      <TabItem Name="HtmlTab" Header="📝 下发 HTML 随堂练习" Style="{StaticResource ModernTabItem}">
+        <Border Background="#FFFFFF" CornerRadius="8" BorderBrush="#E2E8F0" BorderThickness="1" Padding="16" Margin="0,10,0,0">
+          <StackPanel>
+            <Grid Margin="0,0,0,10">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <TextBox Name="HtmlFilePathTextBox" Height="36" FontSize="12" VerticalContentAlignment="Center" Padding="8,0" IsReadOnly="True" Background="#F8FAFC" BorderBrush="#CBD5E1" Text="未选择 HTML 文件（点击右侧选择）" />
+              <Button Grid.Column="1" Content="📂 选择 HTML 文件" Margin="8,0,0,0" Style="{StaticResource PrimaryBtn}" Padding="12,6" Click="BrowseHtmlFile_Click" />
+            </Grid>
+            <Border Name="HtmlInfoCard" Background="#F0FDF4" BorderBrush="#BBF7D0" BorderThickness="1" CornerRadius="6" Padding="10,6" Margin="0,0,0,10" Visibility="Collapsed">
+              <StackPanel>
+                <TextBlock Name="HtmlFileSummaryText" Text="✅ 已就绪: quiz.html (12.5 KB)" FontSize="12" FontWeight="SemiBold" Foreground="#166534" />
+                <TextBlock Name="HtmlPreviewSnippetText" Text="预览: &lt;!DOCTYPE html&gt;&lt;html&gt;..." FontSize="11" Foreground="#15803D" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" />
+              </StackPanel>
+            </Border>
+            <Grid Margin="0,0,0,10">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="做题窗口标题：" FontSize="12" VerticalAlignment="Center" Foreground="#475569" Margin="0,0,8,0" />
+              <TextBox Name="WindowTitleTextBox" Grid.Column="1" Height="32" FontSize="12" VerticalContentAlignment="Center" Padding="6,0" Text="随堂练习" />
+            </Grid>
+            <CheckBox Name="AntiCheatCheckBox" IsChecked="True" Margin="0,2,0,0" VerticalContentAlignment="Center">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="🛡️ 开启防作弊保护" FontSize="12" FontWeight="SemiBold" Foreground="#1E293B" />
+                <TextBlock Text="（禁用右键审查元素、拦截 F12/Ctrl+U 查看源码）" FontSize="11" Foreground="#64748B" Margin="4,0,0,0" />
+              </StackPanel>
+            </CheckBox>
+            <CheckBox Name="HtmlExamModeCheckBox" IsChecked="False" Margin="0,8,0,0" VerticalContentAlignment="Center">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="🔒 开启强制全屏考试模式" FontSize="12" FontWeight="Bold" Foreground="#DC2626" />
+                <TextBlock Text="（全屏盖住任务栏、屏蔽Win/Alt等切屏热键，仅允许打字答题）" FontSize="11" Foreground="#94A3B8" Margin="4,0,0,0" />
+              </StackPanel>
+            </CheckBox>
+          </StackPanel>
+        </Border>
+      </TabItem>
+      <TabItem Name="UrlTab" Header="🌐 打开网页 / 在线考试系统" Style="{StaticResource ModernTabItem}">
+        <Border Background="#FFFFFF" CornerRadius="8" BorderBrush="#E2E8F0" BorderThickness="1" Padding="16" Margin="0,10,0,0">
+          <StackPanel>
+            <TextBlock Text="请输入要在学生端打开的网页地址（如问卷星、超星考试、学校测评网等）：" FontSize="12" FontWeight="SemiBold" Foreground="#334155" Margin="0,0,0,8" />
+            <TextBox Name="UrlTextBox" Height="36" FontSize="12" VerticalContentAlignment="Center" Padding="8,0" BorderBrush="#CBD5E1" Background="#F8FAFC" Text="https://" />
+            <Grid Margin="0,10,0,0">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="考试/页面标题：" FontSize="12" VerticalAlignment="Center" Foreground="#475569" Margin="0,0,8,0" />
+              <TextBox Name="UrlWindowTitleTextBox" Grid.Column="1" Height="32" FontSize="12" VerticalContentAlignment="Center" Padding="6,0" Text="在线考试" />
+            </Grid>
+            <CheckBox Name="UrlExamModeCheckBox" IsChecked="False" Margin="0,12,0,0" VerticalContentAlignment="Center">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="🔒 开启强制全屏考试模式" FontSize="12" FontWeight="Bold" Foreground="#DC2626" />
+                <TextBlock Text="（屏蔽切屏/Win/Alt/任务栏，仅允许打字答题）" FontSize="11" Foreground="#94A3B8" Margin="4,0,0,0" />
+              </StackPanel>
+            </CheckBox>
+            <TextBlock Text="💡 提示：若不勾选考试模式，将使用系统默认浏览器打开；若勾选考试模式，将进入受控安全沙盒并可由教师端统一收回。" FontSize="11" Foreground="#64748B" Margin="0,12,0,0" TextWrapping="Wrap" />
+          </StackPanel>
+        </Border>
+      </TabItem>
+      <TabItem Name="ManageTab" Header="📋 随堂练习与交卷核验" Style="{StaticResource ModernTabItem}">
+        <Grid Margin="0,10,0,0">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="180*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="220*" />
+          </Grid.RowDefinitions>
+          <Border Grid.Row="0" Background="#FFFFFF" CornerRadius="8" BorderBrush="#E2E8F0" BorderThickness="1" Padding="12">
+            <Grid>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+              </Grid.RowDefinitions>
+              <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                <TextBlock Text="📝 随堂练习与考试下发历史" FontSize="12" FontWeight="Bold" Foreground="#1E293B" />
+                <TextBlock Text="（可实时远程收回、恢复或动态热切换全屏/自由模式）" FontSize="11" Foreground="#64748B" Margin="6,1,0,0" />
+              </StackPanel>
+              <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <ItemsControl Name="QuizItemsControl">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="10,8" Margin="0,0,0,6">
+                        <Grid>
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                          </Grid.ColumnDefinitions>
+                          <StackPanel Grid.Column="0">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                              <TextBlock Text="📝 " FontSize="13" />
+                              <TextBlock FontSize="12" FontWeight="Bold" Foreground="#1E293B" Text="{Binding Title}" />
+                              <TextBlock FontSize="11" Margin="8,1,0,0" FontWeight="SemiBold" Foreground="#2563EB" Text="{Binding StatusDisplay}" />
+                            </StackPanel>
+                            <TextBlock FontSize="10" Foreground="#64748B" Margin="0,2,0,0" Text="{Binding SentTimeDisplay, StringFormat=下发时间: {0}}" />
+                            <TextBlock FontSize="10" Foreground="#64748B" Margin="0,1,0,0" Text="{Binding TargetDescription, StringFormat=目标范围: {0}}" />
+                            <CheckBox Content="🔒 强制全屏考试 (取消勾选切换为小屏普通窗口)" FontSize="11" Foreground="#475569" Margin="0,4,0,0" VerticalContentAlignment="Center" Cursor="Hand" IsChecked="{Binding IsExamMode, Mode=TwoWay}" Tag="{Binding}" Click="ExamModeCheckBox_Click" />
+                          </StackPanel>
+                          <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0">
+                            <Button Content="🔴 结束并收回" Style="{StaticResource DangerSmallBtn}" Visibility="{Binding IsActive, Converter={StaticResource BoolToVis}}" Tag="{Binding}" Click="CloseQuizItem_Click" />
+                            <Button Content="▶️ 恢复开启" Style="{StaticResource SuccessSmallBtn}" Visibility="{Binding IsActive, Converter={StaticResource InverseBoolToVis}}" Tag="{Binding}" Click="ResumeQuizItem_Click" />
+                          </StackPanel>
+                        </Grid>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </ScrollViewer>
+              <TextBlock Name="EmptyHistoryText" Grid.Row="1" Text="当前课堂尚未分发任何随堂练习" FontSize="12" Foreground="#94A3B8" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
+            </Grid>
+          </Border>
+          <GridSplitter Grid.Row="1" Height="6" HorizontalAlignment="Stretch" Background="#00FFFFFF" Cursor="SizeNS" />
+          <Border Grid.Row="2" Background="#FFFFFF" CornerRadius="8" BorderBrush="#E2E8F0" BorderThickness="1" Padding="12">
+            <Grid>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+              </Grid.RowDefinitions>
+              <DockPanel Grid.Row="0" Margin="0,0,0,8">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                  <TextBlock Text="📨 学生交卷检查申请与核验" FontSize="12" FontWeight="Bold" Foreground="#1E293B" />
+                  <TextBlock Text="（支持监看屏幕核查、放行自由模式、秒级撤回锁定及驳回继续作答）" FontSize="11" Foreground="#64748B" Margin="6,1,0,0" />
+                </StackPanel>
+              </DockPanel>
+              <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <ItemsControl Name="QuizSubmissionsControl">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="10,8" Margin="0,0,0,6">
+                        <Grid>
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                          </Grid.ColumnDefinitions>
+                          <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                              <TextBlock Text="👤 " FontSize="13" />
+                              <TextBlock FontSize="12" FontWeight="Bold" Foreground="#1E293B" Text="{Binding StudentName}" />
+                              <TextBlock FontSize="11" Foreground="#64748B" Margin="6,1,0,0" Text="{Binding MachineName, StringFormat=({0})}" />
+                              <Border Background="#EFF6FF" BorderBrush="#BFDBFE" BorderThickness="1" CornerRadius="4" Padding="6,1" Margin="8,0,0,0">
+                                <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#2563EB" Text="{Binding StatusDisplay}" />
+                              </Border>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                              <TextBlock FontSize="11" Foreground="#475569" FontWeight="SemiBold" Text="{Binding WindowTitle, StringFormat=试卷: {0}}" />
+                              <TextBlock FontSize="10" Foreground="#64748B" Text="{Binding SubmitTimeDisplay, StringFormat= | 提交时间: {0}}" />
+                              <TextBlock FontSize="10" Foreground="#DC2626" Text="{Binding RejectReason, StringFormat= | 驳回原因: {0}}" Visibility="{Binding IsRejected, Converter={StaticResource BoolToVis}}" />
+                            </StackPanel>
+                          </StackPanel>
+                          <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0">
+                            <Button Content="👁️ 监看屏幕" Style="{StaticResource ModernActionSmallBtn}" Margin="0,0,6,0" ToolTip="实时监看学生答题屏幕" Tag="{Binding}" Click="WatchStudentScreen_Click" />
+                            <Button Content="🔓 同意放行" Style="{StaticResource SuccessSmallBtn}" Margin="0,0,6,0" ToolTip="解除强制全屏限制，降级为普通自由模式" Visibility="{Binding IsPending, Converter={StaticResource BoolToVis}}" Tag="{Binding}" Click="ApproveQuizCheck_Click" />
+                            <Button Content="↩️ 驳回重答" Style="{StaticResource WarningSmallBtn}" Margin="0,0,6,0" ToolTip="驳回交卷申请，要求学生继续答题" Visibility="{Binding IsPending, Converter={StaticResource BoolToVis}}" Tag="{Binding}" Click="RejectQuizCheck_Click" />
+                            <Button Content="🔒 撤回放行/重新锁定" Style="{StaticResource DangerSmallBtn}" ToolTip="误点同意放行？一键将该学生重新强制拉回全屏锁定考试！" Visibility="{Binding IsApproved, Converter={StaticResource BoolToVis}}" Tag="{Binding}" Click="RelockExamQuiz_Click" />
+                          </StackPanel>
+                        </Grid>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </ScrollViewer>
+              <TextBlock Name="EmptySubmissionsText" Grid.Row="1" Text="当前暂无学生提交交卷检查申请" FontSize="12" Foreground="#94A3B8" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
+            </Grid>
+          </Border>
+        </Grid>
+      </TabItem>
+      <TabItem Name="SettingsTab" Header="⚙️ 考场防挂机设置" Style="{StaticResource ModernTabItem}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <Border Background="#FFFFFF" CornerRadius="8" BorderBrush="#E2E8F0" BorderThickness="1" Padding="16" Margin="0,10,0,0">
+            <StackPanel>
+              <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="14,10" Margin="0,0,0,14">
+                <StackPanel>
+                  <CheckBox Name="ExamAttentionCheckEnabledBox" FontSize="13" FontWeight="Bold" Foreground="#1E293B" VerticalContentAlignment="Center" IsChecked="{Binding EnableExamAttentionCheck, Mode=TwoWay}">
+                    <StackPanel Orientation="Horizontal">
+                      <TextBlock Text="🛡️ 开启考场智能防挂机双层协同检测" />
+                      <Border Background="#EFF6FF" BorderBrush="#BFDBFE" BorderThickness="1" CornerRadius="4" Padding="4,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="已替代死板按键空闲" FontSize="10" Foreground="#2563EB" FontWeight="SemiBold" />
+                      </Border>
+                    </StackPanel>
+                  </CheckBox>
+                  <TextBlock Text="第一层通过试卷滚轮翻页、题目选项点击、输入框打字进行复合感知（防止学生盲按单一按键刷活跃）；第二层在试卷长时间静止时弹出打卡核验，打卡通过后进入高信用免扰期。" FontSize="11" Foreground="#64748B" Margin="22,6,0,0" TextWrapping="Wrap" LineHeight="16" />
+                </StackPanel>
+              </Border>
+              <TextBlock Text="⏱️ 第二层：在位核验与自适应免扰参数" FontSize="12" FontWeight="Bold" Foreground="#334155" Margin="0,0,0,8" />
+              <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="16" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Border Grid.Row="0" Grid.Column="0" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="12,10" Margin="0,0,0,10">
+                  <StackPanel>
+                    <TextBlock Text="试卷连续静止查岗阈值" FontSize="12" FontWeight="SemiBold" Foreground="#1E293B" />
+                    <TextBlock Text="试卷无翻页、无点击、无输入的静止时长" FontSize="10" Foreground="#64748B" Margin="0,2,0,8" />
+                    <StackPanel Orientation="Horizontal">
+                      <TextBox Width="70" Height="28" FontSize="12" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Text="{Binding ExamAttentionCheckIdleMinutes, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+                      <TextBlock Text="分钟 (默认 5)" FontSize="12" VerticalAlignment="Center" Margin="6,0,0,0" Foreground="#475569" />
+                    </StackPanel>
+                  </StackPanel>
+                </Border>
+                <Border Grid.Row="0" Grid.Column="2" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="12,10" Margin="0,0,0,10">
+                  <StackPanel>
+                    <TextBlock Text="打卡通过后高信用免扰期" FontSize="12" FontWeight="SemiBold" Foreground="#1E293B" />
+                    <TextBlock Text="确认在线后大幅降低抽查，给予沉浸算题时间" FontSize="10" Foreground="#64748B" Margin="0,2,0,8" />
+                    <StackPanel Orientation="Horizontal">
+                      <TextBox Width="70" Height="28" FontSize="12" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Text="{Binding ExamAttentionCheckHighTrustMinutes, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+                      <TextBlock Text="分钟 (默认 15)" FontSize="12" VerticalAlignment="Center" Margin="6,0,0,0" Foreground="#475569" />
+                    </StackPanel>
+                  </StackPanel>
+                </Border>
+                <Border Grid.Row="1" Grid.Column="0" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="12,10">
+                  <StackPanel>
+                    <TextBlock Text="查岗弹窗确认倒计时" FontSize="12" FontWeight="SemiBold" Foreground="#1E293B" />
+                    <TextBlock Text="学生端界面中央悬浮打卡倒计时" FontSize="10" Foreground="#64748B" Margin="0,2,0,8" />
+                    <StackPanel Orientation="Horizontal">
+                      <TextBox Width="70" Height="28" FontSize="12" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Text="{Binding ExamAttentionCheckTimeoutSeconds, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+                      <TextBlock Text="秒 (默认 30)" FontSize="12" VerticalAlignment="Center" Margin="6,0,0,0" Foreground="#475569" />
+                    </StackPanel>
+                  </StackPanel>
+                </Border>
+                <Border Grid.Row="1" Grid.Column="2" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="12,10">
+                  <StackPanel>
+                    <TextBlock Text="超时脱岗扣分 / 成功加分" FontSize="12" FontWeight="SemiBold" Foreground="#1E293B" />
+                    <TextBlock Text="超时未确认扣除平时分与打卡加分奖励 (默认扣3/奖2)" FontSize="10" Foreground="#64748B" Margin="0,2,0,8" />
+                    <StackPanel Orientation="Horizontal">
+                      <TextBlock Text="扣" FontSize="12" VerticalAlignment="Center" Foreground="#DC2626" />
+                      <TextBox Width="45" Height="28" FontSize="12" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Margin="4,0,0,0" Text="{Binding ExamAttentionCheckPenaltyPoints, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+                      <TextBlock Text="分 / 奖" FontSize="12" VerticalAlignment="Center" Margin="6,0,0,0" Foreground="#16A34A" />
+                      <TextBox Width="45" Height="28" FontSize="12" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Margin="4,0,0,0" Text="{Binding ExamAttentionCheckRewardPoints, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+                      <TextBlock Text="分" FontSize="12" VerticalAlignment="Center" Margin="4,0,0,0" Foreground="#475569" />
+                    </StackPanel>
+                  </StackPanel>
+                </Border>
+              </Grid>
+              <Border Background="#FFFBEB" BorderBrush="#FDE68A" BorderThickness="1" CornerRadius="6" Padding="12,10" Margin="0,4,0,0">
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="⚡ 考场突击核验操作" FontSize="12" FontWeight="Bold" Foreground="#92400E" />
+                    <TextBlock Text="可随时向正在答题的所有学生屏幕正中央发起倒计时打卡弹窗，突击核验在位情况。" FontSize="11" Foreground="#B45309" Margin="0,2,0,0" />
+                  </StackPanel>
+                  <Button Grid.Column="1" Content="⚡ 立即发起考场抽查" Style="{StaticResource WarningBtn}" Padding="14,6" Margin="10,0,0,0" Command="{Binding TriggerExamAttentionCheckCommand}" />
+                </Grid>
+              </Border>
+            </StackPanel>
+          </Border>
+        </ScrollViewer>
+      </TabItem>
+    </TabControl>
+    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+      <Button Name="SubmitButton" Content="🚀 立即下发" Style="{StaticResource PrimaryBtn}" Margin="0,0,10,0" Click="Submit_Click" />
+      <Button Content="关闭" Style="{StaticResource SecondaryBtn}" Click="Cancel_Click" />
+    </StackPanel>
+  </Grid>
+</Window>

@@ -1,0 +1,126 @@
+﻿<Window x:Class="TeacherApp.Views.ViolationHistoryWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="违规历史" Width="600" Height="500" WindowStartupLocation="CenterScreen" Background="#F8FAFC" FontFamily="Segoe UI, Segoe UI Emoji, Segoe UI Symbol" xmlns:views="clr-namespace:TeacherApp.Views">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Style x:Key="{x:Type ListViewItem}" TargetType="{x:Type ListViewItem}">
+        <Setter Property="Foreground" Value="#1E293B" />
+        <Setter Property="Padding" Value="6,4" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type ListViewItem}">
+              <Border Name="bd" Background="#00FFFFFF" Padding="{TemplateBinding Control.Padding}" TextElement.Foreground="{TemplateBinding Control.Foreground}">
+                <GridViewRowPresenter Content="{TemplateBinding ContentControl.Content}" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" Columns="{Binding Path=View.Columns, RelativeSource={RelativeSource AncestorType=ListView}}" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="bd" Property="Border.Background" Value="#EFF6FF" />
+                </Trigger>
+                <Trigger Property="ListBoxItem.IsSelected" Value="True">
+                  <Setter TargetName="bd" Property="Border.Background" Value="#DBEAFE" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+    <TextBlock Name="TitleText" Grid.Row="0" FontSize="16" FontWeight="Bold" Foreground="#1E293B" Margin="0,0,0,12" />
+    <DockPanel Grid.Row="1" Margin="0,0,0,6">
+      <Button DockPanel.Dock="Right" Content="🧹 清空违规流水" Padding="8,2" FontSize="11" Background="#FEE2E2" Foreground="#DC2626" BorderBrush="#FCA5A5" BorderThickness="1" Cursor="Hand" Click="ClearViolationHistory_Click">
+        <FrameworkElement.Resources>
+          <ResourceDictionary>
+            <Style x:Key="{x:Type Border}" TargetType="{x:Type Border}">
+              <Setter Property="Border.CornerRadius" Value="3" />
+            </Style>
+          </ResourceDictionary>
+        </FrameworkElement.Resources>
+      </Button>
+      <TextBlock Text="⚠️ 违规记录" FontSize="14" FontWeight="SemiBold" Foreground="#EF4444" VerticalAlignment="Center" />
+    </DockPanel>
+    <ListView Name="ViolationList" Grid.Row="2" BorderBrush="#E2E8F0" BorderThickness="1" Margin="0,0,0,12" Background="#FFFFFF" Foreground="#1E293B">
+      <FrameworkElement.Resources>
+        <ResourceDictionary>
+          <Style x:Key="{x:Type ScrollViewer}" TargetType="{x:Type ScrollViewer}">
+            <Setter Property="Background" Value="#FFFFFF" />
+          </Style>
+        </ResourceDictionary>
+      </FrameworkElement.Resources>
+      <ListView.View>
+        <GridView>
+          <GridViewColumn Header="时间" Width="120">
+            <GridViewColumn.CellTemplate>
+              <DataTemplate>
+                <TextBlock Foreground="#1E293B" Text="{Binding Time, StringFormat={}{0:HH:mm:ss}}" />
+              </DataTemplate>
+            </GridViewColumn.CellTemplate>
+          </GridViewColumn>
+          <GridViewColumn Header="匹配词" Width="120">
+            <GridViewColumn.CellTemplate>
+              <DataTemplate>
+                <TextBlock Foreground="#1E293B" Text="{Binding MatchedWord}" />
+              </DataTemplate>
+            </GridViewColumn.CellTemplate>
+          </GridViewColumn>
+          <GridViewColumn Header="窗口标题" Width="250">
+            <GridViewColumn.CellTemplate>
+              <DataTemplate>
+                <TextBlock Foreground="#1E293B" TextTrimming="CharacterEllipsis" Text="{Binding WindowTitle}" />
+              </DataTemplate>
+            </GridViewColumn.CellTemplate>
+          </GridViewColumn>
+          <GridViewColumn Header="动作" Width="80">
+            <GridViewColumn.CellTemplate>
+              <DataTemplate>
+                <TextBlock Foreground="#1E293B" Text="{Binding Action}" />
+              </DataTemplate>
+            </GridViewColumn.CellTemplate>
+          </GridViewColumn>
+        </GridView>
+      </ListView.View>
+    </ListView>
+    <TextBlock Grid.Row="3" Text="🕐 窗口活动时间线" FontSize="14" FontWeight="SemiBold" Foreground="#2563EB" Margin="0,0,0,6" />
+    <ListView Name="TimelineList" Grid.Row="4" BorderBrush="#E2E8F0" BorderThickness="1" Background="#FFFFFF" Foreground="#1E293B">
+      <FrameworkElement.Resources>
+        <ResourceDictionary>
+          <Style x:Key="{x:Type ScrollViewer}" TargetType="{x:Type ScrollViewer}">
+            <Setter Property="Background" Value="#FFFFFF" />
+          </Style>
+        </ResourceDictionary>
+      </FrameworkElement.Resources>
+      <ListView.View>
+        <GridView>
+          <GridViewColumn Header="时间段" Width="120">
+            <GridViewColumn.CellTemplate>
+              <DataTemplate>
+                <TextBlock Foreground="#1E293B" Text="{Binding TimeRange}" />
+              </DataTemplate>
+            </GridViewColumn.CellTemplate>
+          </GridViewColumn>
+          <GridViewColumn Header="持续" Width="80">
+            <GridViewColumn.CellTemplate>
+              <DataTemplate>
+                <TextBlock Foreground="#1E293B" Text="{Binding Duration}" />
+              </DataTemplate>
+            </GridViewColumn.CellTemplate>
+          </GridViewColumn>
+          <GridViewColumn Header="窗口标题" Width="350">
+            <GridViewColumn.CellTemplate>
+              <DataTemplate>
+                <TextBlock Foreground="#1E293B" TextTrimming="CharacterEllipsis" Text="{Binding WindowTitle}" />
+              </DataTemplate>
+            </GridViewColumn.CellTemplate>
+          </GridViewColumn>
+        </GridView>
+      </ListView.View>
+    </ListView>
+  </Grid>
+</Window>

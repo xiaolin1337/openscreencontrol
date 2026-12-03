@@ -1,0 +1,113 @@
+﻿<Window x:Class="StudentAgent.Views.UninstallAuthWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="智慧课堂 — 卸载身份验证" Width="490" SizeToContent="Height" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" Focusable="True" Background="#F8FAFC" FontFamily="Microsoft YaHei, Segoe UI, sans-serif" xmlns:views="clr-namespace:StudentAgent.Views">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Style x:Key="SectionBorder" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="#FFFFFF" />
+        <Setter Property="BorderBrush" Value="#E2E8F0" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Border.CornerRadius" Value="8" />
+        <Setter Property="Border.Padding" Value="16" />
+        <Setter Property="Margin" Value="0,0,0,14" />
+      </Style>
+      <Style x:Key="PrimaryButton" TargetType="{x:Type Button}">
+        <Setter Property="Background" Value="#2563EB" />
+        <Setter Property="Foreground" Value="#FFFFFF" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Padding" Value="12,6" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Background="{TemplateBinding Control.Background}" CornerRadius="6" Padding="{TemplateBinding Control.Padding}">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+          <Trigger Property="UIElement.IsMouseOver" Value="True">
+            <Setter Property="Background" Value="#1D4ED8" />
+          </Trigger>
+          <Trigger Property="IsEnabled" Value="False">
+            <Setter Property="Background" Value="#94A3B8" />
+            <Setter Property="FrameworkElement.Cursor" Value="Arrow" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="SecondaryButton" TargetType="{x:Type Button}">
+        <Setter Property="Background" Value="#F1F5F9" />
+        <Setter Property="Foreground" Value="#334155" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Padding" Value="12,6" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="#CBD5E1" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Control.Padding}">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+          <Trigger Property="UIElement.IsMouseOver" Value="True">
+            <Setter Property="Background" Value="#E2E8F0" />
+          </Trigger>
+          <Trigger Property="IsEnabled" Value="False">
+            <Setter Property="Foreground" Value="#94A3B8" />
+            <Setter Property="FrameworkElement.Cursor" Value="Arrow" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="18">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <TextBlock Name="HeaderMachineText" Grid.Row="0" Text="智慧课堂 — 卸载身份验证" FontSize="15" FontWeight="Bold" Foreground="#0F172A" Margin="2,0,0,12" />
+    <Border Name="LockedNoticeBorder" Grid.Row="1" Style="{StaticResource SectionBorder}" Background="#F1F5F9">
+      <StackPanel Margin="4,8">
+        <TextBlock Name="NoticeTitleText" Text="🔒 系统组件卸载保护已生效" FontWeight="SemiBold" FontSize="13" Foreground="#334155" Margin="0,0,0,6" />
+        <TextBlock Name="NoticeDescText" Text="当前客户端受安全策略管控，普通用户无权直接卸载。如需协助，请联系任课教师或机房网络管理员。" FontSize="12" Foreground="#64748B" TextWrapping="Wrap" LineHeight="18" />
+      </StackPanel>
+    </Border>
+    <StackPanel Name="SecretAuthPanel" Grid.Row="2" Visibility="Collapsed">
+      <Border Style="{StaticResource SectionBorder}">
+        <StackPanel>
+          <TextBlock Text="方式一：管理员密码直接授权" FontWeight="SemiBold" FontSize="13" Foreground="#1E293B" Margin="0,0,0,8" />
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <PasswordBox Name="PasswordInput" Grid.Column="0" FontSize="13" Height="32" VerticalContentAlignment="Center" Padding="6,2" Margin="0,0,10,0" KeyDown="PasswordInput_KeyDown" />
+            <Button Name="VerifyButton" Grid.Column="1" Content="验证并授权卸载" Style="{StaticResource PrimaryButton}" Height="32" Click="VerifyPassword_Click" />
+          </Grid>
+        </StackPanel>
+      </Border>
+      <Border Style="{StaticResource SectionBorder}">
+        <StackPanel>
+          <TextBlock Text="方式二：向管理后台申请远程审批" FontWeight="SemiBold" FontSize="13" Foreground="#1E293B" Margin="0,0,0,8" />
+          <TextBox Name="ReasonInput" Height="54" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" FontSize="12" Padding="6,4" Margin="0,0,0,10" MaxLength="300" Text="机房维护调优需要卸载重装" />
+          <StackPanel Orientation="Horizontal">
+            <Button Name="SubmitRequestButton" Content="提交远程申请" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0" Width="130" Height="30" Click="SubmitRequest_Click" />
+            <Button Name="CheckStatusButton" Content="检测审批状态" Style="{StaticResource SecondaryButton}" Width="130" Height="30" Click="CheckStatus_Click" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+    <TextBlock Name="StatusText" Grid.Row="3" Text="状态：当前受保护，无法直接卸载。" FontSize="12" Foreground="#64748B" TextWrapping="Wrap" Margin="4,4,4,8" VerticalAlignment="Center" />
+    <Grid Grid.Row="4" Margin="0,4,0,0">
+      <Button Content="取消并关闭" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Right" Width="100" Height="32" Click="Cancel_Click" />
+    </Grid>
+  </Grid>
+</Window>

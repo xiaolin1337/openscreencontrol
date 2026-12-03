@@ -1,0 +1,230 @@
+﻿<Window x:Class="StudentAgent.Views.StudentScoreHistoryWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="课堂成长与历史得分" Height="640" Width="510" WindowStartupLocation="CenterScreen" WindowStyle="None" AllowsTransparency="True" Background="#00FFFFFF" Topmost="True" ShowInTaskbar="True" xmlns:views="clr-namespace:StudentAgent.Views">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <BooleanToVisibilityConverter x:Key="BoolToVis" />
+      <DropShadowEffect x:Key="WindowShadow" BlurRadius="24" Color="#000000" Opacity="0.16" ShadowDepth="4" />
+      <DropShadowEffect x:Key="CardShadow" BlurRadius="8" Color="#000000" Opacity="0.05" ShadowDepth="1" />
+      <Style x:Key="{x:Type ScrollBar}" TargetType="{x:Type ScrollBar}">
+        <Setter Property="Width" Value="5" />
+        <Setter Property="Background" Value="#00FFFFFF" />
+      </Style>
+      <Style x:Key="ModernComboBox" TargetType="{x:Type ComboBox}">
+        <Setter Property="Height" Value="28" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="#1E293B" />
+        <Setter Property="Background" Value="#FFFFFF" />
+        <Setter Property="BorderBrush" Value="#CBD5E1" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="8,2" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Border Margin="14" Background="#F8FAFC" CornerRadius="12" BorderBrush="#CBD5E1" BorderThickness="1" Effect="{StaticResource WindowShadow}">
+    <Grid Margin="18">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <Grid Grid.Row="0" Margin="0,0,0,12" Background="#00FFFFFF" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <TextBlock Text="🎯" FontSize="18" VerticalAlignment="Center" />
+          <TextBlock Text="我的课堂得分与表现" FontSize="15" FontWeight="Bold" Foreground="#0F172A" Margin="8,0,0,0" VerticalAlignment="Center" />
+        </StackPanel>
+        <Button Grid.Column="1" Content="✕" Width="28" Height="28" Background="#00FFFFFF" Foreground="#64748B" BorderThickness="0" Cursor="Hand" FontSize="14" FontWeight="Bold" Click="CloseBtn_Click">
+          <FrameworkElement.Style>
+            <Style TargetType="{x:Type Button}">
+              <Setter Property="Template">
+                <Setter.Value>
+                  <ControlTemplate TargetType="{x:Type Button}">
+                    <Border Background="{TemplateBinding Control.Background}" CornerRadius="14">
+                      <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                  </ControlTemplate>
+                </Setter.Value>
+              </Setter>
+              <Style.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter Property="Background" Value="#F1F5F9" />
+                  <Setter Property="Foreground" Value="#0F172A" />
+                </Trigger>
+              </Style.Triggers>
+            </Style>
+          </FrameworkElement.Style>
+        </Button>
+      </Grid>
+      <Border Grid.Row="1" Background="#FFFFFF" CornerRadius="8" Padding="12,10" Margin="0,0,0,10" BorderBrush="#E2E8F0" BorderThickness="1" Effect="{StaticResource CardShadow}">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,8">
+            <Border Background="#EFF6FF" CornerRadius="4" Padding="6,2" Margin="0,0,8,0">
+              <TextBlock Text="👤 学生" FontSize="11" FontWeight="SemiBold" Foreground="#2563EB" />
+            </Border>
+            <TextBlock Text="学号：" FontSize="12" Foreground="#64748B" />
+            <TextBlock Name="TxtStudentNumber" Text="--" FontSize="12" FontWeight="SemiBold" Foreground="#0F172A" Margin="0,0,12,0" />
+            <TextBlock Text="姓名：" FontSize="12" Foreground="#64748B" />
+            <TextBlock Name="TxtStudentName" Text="--" FontSize="12" FontWeight="SemiBold" Foreground="#0F172A" />
+          </StackPanel>
+          <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="筛选课程：" FontSize="12" Foreground="#475569" VerticalAlignment="Center" Margin="0,0,6,0" />
+            <ComboBox Name="ComboCourses" Grid.Column="1" Style="{StaticResource ModernComboBox}" Cursor="Hand" SelectionChanged="ComboCourses_SelectionChanged" />
+          </Grid>
+        </Grid>
+      </Border>
+      <Grid Grid.Row="2" Margin="0,0,0,10">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Border Grid.Column="0" Background="#EFF6FF" BorderBrush="#BFDBFE" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,6,0">
+          <StackPanel HorizontalAlignment="Center">
+            <TextBlock Text="课程平时均分" FontSize="11" Foreground="#3B82F6" HorizontalAlignment="Center" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,2,0,0">
+              <TextBlock Name="TxtAverageScore" Text="--" FontSize="18" FontWeight="Bold" Foreground="#1D4ED8" />
+              <TextBlock Text=" 分" FontSize="10" Foreground="#60A5FA" VerticalAlignment="Bottom" Margin="2,0,0,2" />
+            </StackPanel>
+            <Border Name="BadgeRating" Background="#DBEAFE" CornerRadius="3" Padding="4,1" Margin="0,2,0,0" HorizontalAlignment="Center">
+              <TextBlock Name="TxtRating" Text="--" FontSize="10" FontWeight="SemiBold" Foreground="#1E40AF" />
+            </Border>
+          </StackPanel>
+        </Border>
+        <Border Grid.Column="1" Background="#ECFDF5" BorderBrush="#A7F3D0" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,6,0">
+          <StackPanel HorizontalAlignment="Center">
+            <TextBlock Text="课堂出勤率" FontSize="11" Foreground="#059669" HorizontalAlignment="Center" />
+            <TextBlock Name="TxtAttendanceRate" Text="--" FontSize="18" FontWeight="Bold" Foreground="#047857" HorizontalAlignment="Center" Margin="0,2,0,0" />
+            <TextBlock Name="TxtAttendanceSummary" Text="0/0次正常" FontSize="10" Foreground="#10B981" HorizontalAlignment="Center" Margin="0,2,0,0" />
+          </StackPanel>
+        </Border>
+        <Border Grid.Column="2" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="10,8">
+          <StackPanel HorizontalAlignment="Center">
+            <TextBlock Text="记录周次" FontSize="11" Foreground="#64748B" HorizontalAlignment="Center" />
+            <TextBlock Name="TxtCourseWeekCount" Text="0" FontSize="18" FontWeight="Bold" Foreground="#334155" HorizontalAlignment="Center" Margin="0,2,0,0" />
+            <TextBlock Name="TxtDetailStats" Text="0次得分变动" FontSize="10" Foreground="#94A3B8" HorizontalAlignment="Center" Margin="0,2,0,0" />
+          </StackPanel>
+        </Border>
+      </Grid>
+      <Grid Grid.Row="3">
+        <Grid VerticalAlignment="Top" Margin="0,0,0,6" Panel.ZIndex="1">
+          <TextBlock Name="TxtListHeaderHint" Text="历史周次得分记录" FontSize="12" FontWeight="SemiBold" Foreground="#334155" VerticalAlignment="Center" />
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+            <Button Content="全部展开" Background="#00FFFFFF" BorderThickness="0" Foreground="#2563EB" FontSize="11" Cursor="Hand" Margin="0,0,8,0" Click="ExpandAll_Click" />
+            <Button Content="全部收起" Background="#00FFFFFF" BorderThickness="0" Foreground="#64748B" FontSize="11" Cursor="Hand" Click="CollapseAll_Click" />
+          </StackPanel>
+        </Grid>
+        <StackPanel Name="LoadingPanel" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Visible">
+          <TextBlock Text="⏳ 正在安全拉取课堂记录..." FontSize="13" Foreground="#64748B" HorizontalAlignment="Center" />
+        </StackPanel>
+        <StackPanel Name="EmptyPanel" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed">
+          <TextBlock Text="📝" FontSize="32" HorizontalAlignment="Center" Margin="0,0,0,6" />
+          <TextBlock Text="该课程暂无历史课堂记录" FontSize="13" Foreground="#94A3B8" HorizontalAlignment="Center" />
+        </StackPanel>
+        <ScrollViewer Name="RecordsScrollViewer" Margin="0,26,0,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="Collapsed">
+          <ItemsControl Name="ItemsRecords">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border Margin="0,0,4,8" Background="#FFFFFF" CornerRadius="8" BorderBrush="#E2E8F0" BorderThickness="1" Effect="{StaticResource CardShadow}">
+                  <Grid>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Border Grid.Row="0" Background="#00FFFFFF" Padding="12,10" Cursor="Hand" MouseLeftButtonUp="RecordHeader_MouseLeftButtonUp">
+                      <Grid>
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="*" />
+                          <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                          <Border CornerRadius="4" Padding="6,2" Margin="0,0,8,0" Background="{Binding WeekBadgeBackground}">
+                            <TextBlock FontSize="11" FontWeight="SemiBold" Text="{Binding Week}" Foreground="{Binding WeekBadgeForeground}" />
+                          </Border>
+                          <TextBlock FontSize="11" Foreground="#64748B" VerticalAlignment="Center" Margin="0,0,8,0" Text="{Binding RecordDate}" />
+                          <Border Background="#F1F5F9" CornerRadius="3" Padding="4,1" Margin="0,0,6,0" Visibility="{Binding ShowCourseBadge, Converter={StaticResource BoolToVis}}">
+                            <TextBlock FontSize="10" Foreground="#475569" Text="{Binding CourseName}" />
+                          </Border>
+                          <Border CornerRadius="3" Padding="4,1" Margin="0,0,6,0" Background="{Binding AttendanceBadgeBackground}">
+                            <TextBlock FontSize="10" Text="{Binding AttendanceStatusText}" Foreground="{Binding AttendanceBadgeForeground}" />
+                          </Border>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                          <TextBlock FontSize="17" FontWeight="Bold" VerticalAlignment="Center" Text="{Binding Score}" Foreground="{Binding ScoreForeground}" />
+                          <TextBlock Text="分" FontSize="11" Foreground="#64748B" Margin="2,0,8,0" VerticalAlignment="Center" />
+                          <TextBlock FontSize="10" Foreground="#94A3B8" VerticalAlignment="Center" Text="{Binding ExpandIcon}" />
+                        </StackPanel>
+                      </Grid>
+                    </Border>
+                    <Border Grid.Row="1" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="0,1,0,0" Padding="12,8" CornerRadius="0,0,8,8" Visibility="{Binding IsExpanded, Converter={StaticResource BoolToVis}}">
+                      <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                          <Border Background="#EEF2FF" CornerRadius="3" Padding="4,1" Margin="0,0,6,0">
+                            <TextBlock FontSize="10" Foreground="#4338CA" Text="{Binding HomeworkStatusText}" />
+                          </Border>
+                          <TextBlock FontSize="10" Foreground="#64748B" VerticalAlignment="Center" Text="{Binding ClassName}" />
+                        </StackPanel>
+                        <ItemsControl ItemsSource="{Binding Details}">
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                              <Grid Margin="0,2,0,2">
+                                <Grid.ColumnDefinitions>
+                                  <ColumnDefinition Width="Auto" />
+                                  <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="• " FontSize="11" Foreground="#64748B" VerticalAlignment="Top" />
+                                <TextBlock Grid.Column="1" FontSize="11" Foreground="#334155" TextWrapping="Wrap" Text="{Binding}" />
+                              </Grid>
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="✨ 本次课堂表现优异，无扣分与异常记录" FontSize="11" Foreground="#10B981" Margin="0,2,0,0" Visibility="{Binding HasNoDetails, Converter={StaticResource BoolToVis}}" />
+                      </StackPanel>
+                    </Border>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </Grid>
+      <Grid Grid.Row="4" Margin="0,12,0,0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Text="💡 平时分由随堂打卡、专注表现与出勤构成" FontSize="11" Foreground="#94A3B8" VerticalAlignment="Center" />
+        <Button Grid.Column="1" Content="关 闭" Width="88" Height="30" Background="#2563EB" Foreground="#FFFFFF" BorderThickness="0" Cursor="Hand" FontWeight="SemiBold" FontSize="12" Click="CloseBtn_Click">
+          <FrameworkElement.Resources>
+            <ResourceDictionary>
+              <Style x:Key="{x:Type Border}" TargetType="{x:Type Border}">
+                <Setter Property="Border.CornerRadius" Value="6" />
+              </Style>
+            </ResourceDictionary>
+          </FrameworkElement.Resources>
+          <FrameworkElement.Style>
+            <Style TargetType="{x:Type Button}">
+              <Style.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter Property="Background" Value="#1D4ED8" />
+                </Trigger>
+              </Style.Triggers>
+            </Style>
+          </FrameworkElement.Style>
+        </Button>
+      </Grid>
+    </Grid>
+  </Border>
+</Window>

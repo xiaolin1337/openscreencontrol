@@ -1,0 +1,15 @@
+﻿<Window x:Class="TeacherApp.Views.InspectionConfirmDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="发送提醒" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" SizeToContent="WidthAndHeight" Background="#1A0000" Topmost="True" ShowInTaskbar="False" xmlns:views="clr-namespace:TeacherApp.Views">
+  <StackPanel Margin="24" MinWidth="340">
+    <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+      <TextBlock Text="❗" FontSize="22" Margin="0,0,10,0" VerticalAlignment="Center" Foreground="#FFCDD2" />
+      <TextBlock Text="发送提醒" FontSize="15" FontWeight="Bold" Foreground="#FF5252" VerticalAlignment="Center" />
+    </StackPanel>
+    <TextBlock Text="当前机房号（可修改）:" FontSize="12" Foreground="#EF9A9A" Margin="0,0,0,4" />
+    <TextBox Name="RoomIdBox" Width="340" FontSize="14" Padding="8,6" Margin="0,0,0,10" Background="#2D0000" Foreground="#FFCDD2" CaretBrush="#FFCDD2" BorderBrush="#C62828" BorderThickness="1" AcceptsReturn="False" TextWrapping="NoWrap" MaxLength="32" />
+    <TextBlock Name="ErrorText" Foreground="#FF5252" FontSize="12" Margin="0,0,0,8" Visibility="Collapsed" TextWrapping="Wrap" />
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+      <Button Content="确认发送" Width="90" Padding="0,6" Margin="0,0,10,0" Background="#C62828" Foreground="#FFFFFFFF" BorderThickness="0" Cursor="Hand" Click="Send_Click" />
+      <Button Content="取消" Width="72" Padding="0,6" Background="#4E1010" Foreground="#FFCDD2" BorderThickness="0" Cursor="Hand" Click="Cancel_Click" />
+    </StackPanel>
+  </StackPanel>
+</Window>

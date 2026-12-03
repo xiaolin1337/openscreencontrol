@@ -1,0 +1,210 @@
+﻿<Window x:Class="TeacherApp.Views.FileDistributeWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="文件分发" Width="720" Height="780" WindowStartupLocation="CenterOwner" ResizeMode="CanResizeWithGrip" Background="#EFF6FF" xmlns:views="clr-namespace:TeacherApp.Views">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+      <TextBlock Text="📤 文件分发" FontSize="18" FontWeight="Bold" Foreground="#1E293B" VerticalAlignment="Center" />
+      <Button Content="📂 添加文件" Margin="16,0,4,0" Padding="12,6" FontSize="12" Cursor="Hand" Background="#2563EB" Foreground="#FFFFFFFF" BorderThickness="0" Click="AddFiles_Click">
+        <Control.Template>
+          <ControlTemplate TargetType="{x:Type Button}">
+            <Border Name="bd" Background="{TemplateBinding Control.Background}" CornerRadius="6" Padding="{TemplateBinding Control.Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="UIElement.IsMouseOver" Value="True">
+                <Setter TargetName="bd" Property="Border.Background" Value="#1D4ED8" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Control.Template>
+      </Button>
+      <Button Content="📁 添加文件夹" Padding="12,6" FontSize="12" Cursor="Hand" Background="#0EA5E9" Foreground="#FFFFFFFF" BorderThickness="0" Click="AddFolder_Click">
+        <Control.Template>
+          <ControlTemplate TargetType="{x:Type Button}">
+            <Border Name="bd" Background="{TemplateBinding Control.Background}" CornerRadius="6" Padding="{TemplateBinding Control.Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="UIElement.IsMouseOver" Value="True">
+                <Setter TargetName="bd" Property="Border.Background" Value="#0284C7" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Control.Template>
+      </Button>
+      <Button Content="🗑️ 清空列表" Margin="4,0,0,0" Padding="12,6" FontSize="12" Cursor="Hand" Background="#F8FAFC" Foreground="#64748B" BorderThickness="0" Click="ClearList_Click">
+        <Control.Template>
+          <ControlTemplate TargetType="{x:Type Button}">
+            <Border Name="bd" Background="{TemplateBinding Control.Background}" CornerRadius="6" Padding="{TemplateBinding Control.Padding}" BorderBrush="#E2E8F0" BorderThickness="1">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="UIElement.IsMouseOver" Value="True">
+                <Setter TargetName="bd" Property="Border.Background" Value="#FEE2E2" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Control.Template>
+      </Button>
+    </StackPanel>
+    <Border Grid.Row="1" Background="#FFFFFF" CornerRadius="8" BorderBrush="#E2E8F0" BorderThickness="1">
+      <ListBox Name="FileListBox" Background="#00FFFFFF" BorderThickness="0" FontSize="12" AllowDrop="True" Drop="FileListBox_Drop" DragOver="FileListBox_DragOver">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Grid Margin="4,2">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Grid.Column="0" Text="📄" FontSize="14" VerticalAlignment="Center" Margin="0,0,6,0" />
+              <TextBlock Grid.Column="1" Foreground="#1E293B" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding FileName}" />
+              <TextBlock Grid.Column="2" Foreground="#64748B" FontSize="11" VerticalAlignment="Center" Margin="8,0" Text="{Binding SizeText}" />
+              <Button Grid.Column="3" Content="✕" Cursor="Hand" FontSize="10" Foreground="#94A3B8" Background="#00FFFFFF" BorderThickness="0" Padding="4,2" Tag="{Binding}" Click="RemoveFile_Click" />
+            </Grid>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ListBox>
+    </Border>
+    <TextBlock Name="FileCountText" Grid.Row="2" FontSize="11" Foreground="#64748B" Margin="0,6,0,8" Text="💡 提示: 可直接拖拽文件到列表中" />
+    <Border Name="StudentStatusPanel" Grid.Row="3" Background="#FFFFFF" CornerRadius="8" BorderBrush="#E2E8F0" BorderThickness="1" Margin="0,0,0,6" Padding="10" Visibility="Collapsed" MaxHeight="130">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Text="👥 学生接收状态" FontSize="13" FontWeight="SemiBold" Foreground="#1E293B" Margin="0,0,0,6" />
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+          <ItemsControl Name="StudentStatusList">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border CornerRadius="4" Margin="2" Padding="5,3" Background="{Binding ChipBackground}">
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock FontSize="11" VerticalAlignment="Center" Margin="0,0,3,0" Text="{Binding StatusIcon}" />
+                    <TextBlock FontSize="11" VerticalAlignment="Center" Text="{Binding DisplayName}" Foreground="{Binding TextColor}" />
+                  </StackPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </Grid>
+    </Border>
+    <Border Name="ProgressPanel" Grid.Row="4" Background="#FFFFFF" CornerRadius="8" BorderBrush="#E2E8F0" BorderThickness="1" Margin="0,0,0,6" Padding="10" Visibility="Collapsed" MaxHeight="180">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBlock Name="ProgressTitle" Grid.Row="0" Text="📡 分发进度" FontSize="13" FontWeight="SemiBold" Foreground="#1E293B" Margin="0,0,0,4" />
+        <ProgressBar Name="OverallProgressBar" Grid.Row="1" Height="8" Minimum="0" Maximum="100" Value="0" Foreground="#2563EB" Background="#E2E8F0" Margin="0,0,0,6" />
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" MaxHeight="110">
+          <ItemsControl Name="TransferStatusList">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Grid Margin="2,1">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="80" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" FontSize="12" Margin="0,0,6,0" VerticalAlignment="Center" Text="{Binding Icon}" />
+                  <TextBlock Grid.Column="1" FontSize="11" Foreground="#334155" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding DisplayName}" />
+                  <ProgressBar Grid.Column="2" Height="6" Minimum="0" Maximum="100" Background="#E2E8F0" Margin="6,0" VerticalAlignment="Center" Value="{Binding Progress}" Foreground="{Binding ProgressColor}" />
+                  <TextBlock Grid.Column="3" FontSize="10" Foreground="#64748B" VerticalAlignment="Center" MinWidth="50" Text="{Binding StatusText}" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </Grid>
+    </Border>
+    <Border Name="HistoryPanel" Grid.Row="5" Background="#FFFFFF" CornerRadius="8" BorderBrush="#E2E8F0" BorderThickness="1" Margin="0,0,0,8" Padding="10" Visibility="Collapsed" MaxHeight="200">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,6">
+          <TextBlock Text="📋 传输历史" FontSize="13" FontWeight="SemiBold" Foreground="#1E293B" />
+          <TextBlock Text="（包含教师→学生 和 学生→学生 的所有传输记录）" FontSize="11" Foreground="#64748B" VerticalAlignment="Center" Margin="8,0,0,0" />
+        </StackPanel>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+          <ItemsControl Name="TransferHistoryList">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Grid Margin="2,2">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="80" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" FontSize="12" Margin="0,0,6,0" VerticalAlignment="Center" Text="{Binding Icon}" />
+                  <TextBlock Grid.Column="1" FontSize="11" Foreground="#334155" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding DisplayText}" />
+                  <ProgressBar Grid.Column="2" Height="6" Minimum="0" Maximum="100" Background="#E2E8F0" Margin="6,0" VerticalAlignment="Center" Value="{Binding Progress}" Foreground="{Binding ProgressColor}" />
+                  <TextBlock Grid.Column="3" FontSize="10" Foreground="#64748B" VerticalAlignment="Center" MinWidth="55" Text="{Binding StatusText}" />
+                  <TextBlock Grid.Column="4" FontSize="10" Foreground="#94A3B8" VerticalAlignment="Center" Margin="6,0,0,0" Text="{Binding TimeText}" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </Grid>
+    </Border>
+    <StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Right">
+      <Button Name="CancelBtn" Content="取消" Padding="16,8" FontSize="13" Cursor="Hand" Background="#F8FAFC" Foreground="#475569" BorderThickness="0" Margin="0,0,8,0" Click="Cancel_Click">
+        <Control.Template>
+          <ControlTemplate TargetType="{x:Type Button}">
+            <Border Name="bd" Background="{TemplateBinding Control.Background}" CornerRadius="6" Padding="{TemplateBinding Control.Padding}" BorderBrush="#E2E8F0" BorderThickness="1">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="UIElement.IsMouseOver" Value="True">
+                <Setter TargetName="bd" Property="Border.Background" Value="#E2E8F0" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Control.Template>
+      </Button>
+      <Button Name="DistributeBtn" Content="📤 开始分发" Padding="20,8" FontSize="13" Cursor="Hand" Background="#2563EB" Foreground="#FFFFFFFF" BorderThickness="0" Click="Distribute_Click">
+        <Control.Template>
+          <ControlTemplate TargetType="{x:Type Button}">
+            <Border Name="bd" Background="{TemplateBinding Control.Background}" CornerRadius="6" Padding="{TemplateBinding Control.Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="UIElement.IsMouseOver" Value="True">
+                <Setter TargetName="bd" Property="Border.Background" Value="#1D4ED8" />
+              </Trigger>
+              <Trigger Property="UIElement.IsEnabled" Value="False">
+                <Setter TargetName="bd" Property="Border.Background" Value="#94A3B8" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Control.Template>
+      </Button>
+    </StackPanel>
+  </Grid>
+</Window>

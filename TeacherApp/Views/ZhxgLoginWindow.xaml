@@ -1,0 +1,83 @@
+﻿<Window x:Class="TeacherApp.Views.ZhxgLoginWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="登录学工系统" Height="650" Width="900" WindowStartupLocation="CenterOwner" Background="#F8FAFC" TextOptions.TextFormattingMode="Display" UseLayoutRounding="True" xmlns:views="clr-namespace:TeacherApp.Views">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Style x:Key="HeaderBtn" TargetType="{x:Type Button}">
+        <Setter Property="Background" Value="#3B82F6" />
+        <Setter Property="Foreground" Value="#FFFFFFFF" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Padding" Value="16,6" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FrameworkElement.FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Background="{TemplateBinding Control.Background}" CornerRadius="6" Padding="{TemplateBinding Control.Padding}">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+          <Trigger Property="UIElement.IsMouseOver" Value="True">
+            <Setter Property="Background" Value="#2563EB" />
+          </Trigger>
+          <Trigger Property="IsPressed" Value="True">
+            <Setter Property="Background" Value="#1D4ED8" />
+          </Trigger>
+          <Trigger Property="IsEnabled" Value="False">
+            <Setter Property="Background" Value="#CBD5E1" />
+            <Setter Property="Foreground" Value="#94A3B8" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="CancelBtn" TargetType="{x:Type Button}" BasedOn="{StaticResource HeaderBtn}">
+        <Setter Property="Background" Value="#E2E8F0" />
+        <Setter Property="Foreground" Value="#475569" />
+        <Style.Triggers>
+          <Trigger Property="UIElement.IsMouseOver" Value="True">
+            <Setter Property="Background" Value="#CBD5E1" />
+          </Trigger>
+          <Trigger Property="IsPressed" Value="True">
+            <Setter Property="Background" Value="#94A3B8" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="0" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="0,0,0,1" Padding="16,12">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,16,0">
+          <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
+            <TextBlock Text="🔑" FontSize="16" VerticalAlignment="Center" Margin="0,0,6,0" />
+            <TextBlock Text="学工登录验证" FontSize="14" FontWeight="Bold" Foreground="#1E293B" VerticalAlignment="Center" />
+          </StackPanel>
+          <TextBlock Text="请在下方登录您的学工账号。登录成功后，系统会自动拦截获取凭据，您也可以手动点击右侧导入。" FontSize="11" Foreground="#64748B" TextWrapping="Wrap" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button Name="ImportBtn" Content="确认登录并导入头像" Style="{StaticResource HeaderBtn}" Margin="0,0,8,0" Click="Import_Click" />
+          <Button Content="关闭" Style="{StaticResource CancelBtn}" Click="Cancel_Click" />
+        </StackPanel>
+      </Grid>
+    </Border>
+    <Grid Grid.Row="1">
+      <WebBrowser Name="Browser" Navigated="Browser_Navigated" LoadCompleted="Browser_LoadCompleted" />
+      <Border Name="LoadingOverlay" Background="#E0FFFFFF" Visibility="Collapsed">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+          <TextBlock Text="正在载入页面..." FontSize="14" Foreground="#3B82F6" HorizontalAlignment="Center" FontWeight="SemiBold" />
+          <ProgressBar IsIndeterminate="True" Width="200" Height="4" Margin="0,12,0,0" Background="#E2E8F0" Foreground="#3B82F6" BorderThickness="0" />
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>
