@@ -12,5 +12,5 @@ CC Switch 最近 14 天的模型用量（2026-11-20 01:00 至 2026-12-04 01:00�
   <img src="assets/agent-usage/ai-usage-light.svg" alt="最近 14 天 GPT 和 Gemini 模型的 Token 用量及估算费用">
 </picture>
 
-金额为 CC Switch 记录的美元估算。此期间没有 `gpt-6-astra` 的用量记录。
+
 <!-- /agent-usage-card -->
