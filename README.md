@@ -5,7 +5,7 @@
 <!-- agent-usage-card -->
 ## AI 用量
 
-CC Switch 最近 14 天的模型用量（2026-11-20 01:00 至 2026-12-04 01:00，香港时间），卡片由 [agent-usage](https://github.com/1zun4/agent-usage) 生成。
+破甲这东西用的模型用量，卡片由 [agent-usage](https://github.com/1zun4/agent-usage) 生成。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/agent-usage/ai-usage-dark.svg">
