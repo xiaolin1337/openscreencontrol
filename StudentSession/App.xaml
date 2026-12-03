@@ -1,4 +1,4 @@
-<Application x:Class="StudentAgent.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" ShutdownMode="OnExplicitShutdown" xmlns:studentagent="clr-namespace:StudentAgent;assembly=StudentSession">
+<Application x:Class="StudentAgent.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" StartupUri="Views/MainWindow.xaml" ShutdownMode="OnExplicitShutdown" xmlns:studentagent="clr-namespace:StudentAgent;assembly=StudentSession">
   <Application.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
