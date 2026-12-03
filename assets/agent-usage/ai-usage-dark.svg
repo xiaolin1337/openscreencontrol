@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="444" viewBox="0 0 560 444" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" style="font-variant-numeric: tabular-nums" role="img">
+<title>AI usage: $295.03* (* estimated by CC Switch)</title>
+<rect x="0.5" y="0.5" width="559" height="443" rx="10" fill="#0d1117" stroke="#30363d"/>
+<text x="20" y="34" fill="#e6edf3" font-size="14" font-weight="600">AI usage</text>
+<text x="20" y="78" fill="#e6edf3" font-size="32" font-weight="700">$295.03<tspan font-size="20" dy="-10" fill="#8b949e">*</tspan></text>
+<text x="20" y="100" fill="#8b949e" font-size="12">* estimated by CC Switch</text>
+<clipPath id="bar"><rect x="20" y="116" width="520" height="10" rx="5"/></clipPath>
+<g clip-path="url(#bar)">
+<rect x="20" y="116" width="172" height="10" fill="#10a37f" fill-opacity="1"/>
+<rect x="194" y="116" width="101" height="10" fill="#6e7681" fill-opacity="1"/>
+<rect x="297" y="116" width="85" height="10" fill="#6e7681" fill-opacity="0.7"/>
+<rect x="384" y="116" width="76" height="10" fill="#6e7681" fill-opacity="0.5"/>
+<rect x="462" y="116" width="31" height="10" fill="#10a37f" fill-opacity="0.7"/>
+<rect x="495" y="116" width="15" height="10" fill="#6e7681" fill-opacity="0.35"/>
+<rect x="512" y="116" width="10" height="10" fill="#6e7681" fill-opacity="0.35"/>
+<rect x="524" y="116" width="10" height="10" fill="#6e7681" fill-opacity="0.35"/>
+<rect x="536" y="116" width="1" height="10" fill="#6e7681" fill-opacity="0.35"/>
+<rect x="539" y="116" width="1" height="10" fill="#6e7681" fill-opacity="0.35"/>
+</g>
+<text x="36" y="152" fill="#8b949e" font-size="11">Model</text>
+<text x="220" y="152" fill="#8b949e" font-size="11">Provider</text>
+<text x="400" y="152" fill="#8b949e" font-size="11" text-anchor="end">Cost</text>
+<text x="466" y="152" fill="#8b949e" font-size="11" text-anchor="end">Share</text>
+<text x="540" y="152" fill="#8b949e" font-size="11" text-anchor="end">Tokens</text>
+<circle cx="25" cy="171.5" r="4.5" fill="#10a37f" fill-opacity="1"/>
+<text x="36" y="176" fill="#e6edf3">gpt-6.2-sol</text>
+<text x="220" y="176" fill="#8b949e">openai</text>
+<text x="400" y="176" fill="#e6edf3" text-anchor="end">$98.98</text>
+<text x="466" y="176" fill="#8b949e" text-anchor="end">33.6%</text>
+<text x="540" y="176" fill="#8b949e" text-anchor="end">523M</text>
+<circle cx="25" cy="195.5" r="4.5" fill="#6e7681" fill-opacity="1"/>
+<text x="36" y="200" fill="#e6edf3">gemini-4-neon-high</text>
+<text x="220" y="200" fill="#8b949e">google</text>
+<text x="400" y="200" fill="#e6edf3" text-anchor="end">$57.97</text>
+<text x="466" y="200" fill="#8b949e" text-anchor="end">19.6%</text>
+<text x="540" y="200" fill="#8b949e" text-anchor="end">165M</text>
+<circle cx="25" cy="219.5" r="4.5" fill="#6e7681" fill-opacity="0.7"/>
+<text x="36" y="224" fill="#e6edf3">gemini-4-hydrogen-xhigh</text>
+<text x="220" y="224" fill="#8b949e">google</text>
+<text x="400" y="224" fill="#e6edf3" text-anchor="end">$49.84</text>
+<text x="466" y="224" fill="#8b949e" text-anchor="end">16.9%</text>
+<text x="540" y="224" fill="#8b949e" text-anchor="end">276M</text>
+<circle cx="25" cy="243.5" r="4.5" fill="#6e7681" fill-opacity="0.5"/>
+<text x="36" y="248" fill="#e6edf3">gemini-4-neon-xhigh</text>
+<text x="220" y="248" fill="#8b949e">google</text>
+<text x="400" y="248" fill="#e6edf3" text-anchor="end">$43.81</text>
+<text x="466" y="248" fill="#8b949e" text-anchor="end">14.9%</text>
+<text x="540" y="248" fill="#8b949e" text-anchor="end">87.5M</text>
+<circle cx="25" cy="267.5" r="4.5" fill="#10a37f" fill-opacity="0.7"/>
+<text x="36" y="272" fill="#e6edf3">gpt-6.1-sol</text>
+<text x="220" y="272" fill="#8b949e">openai</text>
+<text x="400" y="272" fill="#e6edf3" text-anchor="end">$18.81</text>
+<text x="466" y="272" fill="#8b949e" text-anchor="end">6.4%</text>
+<text x="540" y="272" fill="#8b949e" text-anchor="end">98.6M</text>
+<circle cx="25" cy="291.5" r="4.5" fill="#6e7681" fill-opacity="0.35"/>
+<text x="36" y="296" fill="#e6edf3">gemini-4-neon-medium</text>
+<text x="220" y="296" fill="#8b949e">google</text>
+<text x="400" y="296" fill="#e6edf3" text-anchor="end">$10.00</text>
+<text x="466" y="296" fill="#8b949e" text-anchor="end">3.4%</text>
+<text x="540" y="296" fill="#8b949e" text-anchor="end">17.4M</text>
+<circle cx="25" cy="315.5" r="4.5" fill="#6e7681" fill-opacity="0.35"/>
+<text x="36" y="320" fill="#e6edf3">gemini-4-carbon-medium</text>
+<text x="220" y="320" fill="#8b949e">google</text>
+<text x="400" y="320" fill="#e6edf3" text-anchor="end">$6.70</text>
+<text x="466" y="320" fill="#8b949e" text-anchor="end">2.3%</text>
+<text x="540" y="320" fill="#8b949e" text-anchor="end">10.2M</text>
+<circle cx="25" cy="339.5" r="4.5" fill="#6e7681" fill-opacity="0.35"/>
+<text x="36" y="344" fill="#e6edf3">gemini-4-argon-high</text>
+<text x="220" y="344" fill="#8b949e">google</text>
+<text x="400" y="344" fill="#e6edf3" text-anchor="end">$6.62</text>
+<text x="466" y="344" fill="#8b949e" text-anchor="end">2.2%</text>
+<text x="540" y="344" fill="#8b949e" text-anchor="end">15.2M</text>
+<circle cx="25" cy="363.5" r="4.5" fill="#6e7681" fill-opacity="0.35"/>
+<text x="36" y="368" fill="#e6edf3">gemini-4-carbon-high</text>
+<text x="220" y="368" fill="#8b949e">google</text>
+<text x="400" y="368" fill="#e6edf3" text-anchor="end">$1.81</text>
+<text x="466" y="368" fill="#8b949e" text-anchor="end">0.6%</text>
+<text x="540" y="368" fill="#8b949e" text-anchor="end">6.2M</text>
+<circle cx="25" cy="387.5" r="4.5" fill="#6e7681" fill-opacity="0.35"/>
+<text x="36" y="392" fill="#e6edf3">gemini-4-argon-medium</text>
+<text x="220" y="392" fill="#8b949e">google</text>
+<text x="400" y="392" fill="#e6edf3" text-anchor="end">$0.48</text>
+<text x="466" y="392" fill="#8b949e" text-anchor="end">0.2%</text>
+<text x="540" y="392" fill="#8b949e" text-anchor="end">240K</text>
+<line x1="20" y1="406" x2="540" y2="406" stroke="#30363d"/>
+<text x="20" y="428" fill="#8b949e" font-size="12">5,574 requests · 2026-11-20 to 2026-12-04</text>
+</svg>
